@@ -52,7 +52,7 @@ git clone https://github.com/AlisanX17/Tlkhoon-Dns.git
 cd Tlkhoon-Dns
 
 python3 tools/build-installer.py
-sudo bash master-dns.sh
+sudo bash tlkhoon-dns.sh
 ```
 
 نصاب نوع سرور را از شما می‌پرسد. برای راه‌اندازی دو سرور، همین مراحل را جداگانه روی هر دو سرور اجرا کنید و طبق راهنمای نصاب آن‌ها را به هم متصل کنید. برای راه‌اندازی تک‌سرور، گزینهٔ مربوط به یک سرور را انتخاب کنید.
@@ -63,15 +63,15 @@ sudo bash master-dns.sh
 
 | دستور | توضیح |
 |---|---|
-| `sudo bash master-dns.sh --check` | بررسی سازگاری سرور بدون اعمال تغییر |
-| `sudo bash master-dns.sh --version` | نمایش نسخهٔ نصاب |
-| `sudo bash master-dns.sh --help` | نمایش راهنمای دستورها |
-| `sudo bash master-dns.sh --uninstall` | حذف اجزایی که نصاب مدیریت می‌کند |
+| `sudo bash tlkhoon-dns.sh --check` | بررسی سازگاری سرور بدون اعمال تغییر |
+| `sudo bash tlkhoon-dns.sh --version` | نمایش نسخهٔ نصاب |
+| `sudo bash tlkhoon-dns.sh --help` | نمایش راهنمای دستورها |
+| `sudo bash tlkhoon-dns.sh --uninstall` | حذف اجزایی که نصاب مدیریت می‌کند |
 
 ### حذف
 
 ```bash
-sudo bash master-dns.sh --uninstall
+sudo bash tlkhoon-dns.sh --uninstall
 ```
 
 نصاب پیش از حذف تأیید می‌گیرد، سرویس‌هایی را که خودش نصب کرده متوقف می‌کند، فایل‌های مدیریتی خودش را حذف می‌کند و در صورت وجود نسخهٔ پشتیبان، تنظیمات قبلی را برمی‌گرداند. دیتابیس و بسته‌های سیستمی به‌صورت پیش‌فرض نگه داشته می‌شوند. پیام‌های نصاب را با دقت بخوانید؛ حذف دیتابیس یا پاک‌سازی بسته‌ها اختیاری است و ممکن است اطلاعات مشتری‌ها یا نرم‌افزارهای دیگر سرور را تحت تأثیر قرار دهد.
@@ -82,7 +82,7 @@ sudo bash master-dns.sh --uninstall
 
 ```bash
 python3 tools/build-installer.py
-bash -n master-dns.sh
+bash -n tlkhoon-dns.sh
 ```
 
 ## چه می‌کند
@@ -157,11 +157,11 @@ curl -s -H "Authorization: Bearer $KEY" https://PANEL/api/v1/admin/status       
 
 ## ساخت و تست
 
-فایل `master-dns.sh` ساخته می‌شود، دستی ویرایش نکنید. منطق در `tools/installer-logic.sh` است و کانفیگ‌ها در `templates/`، `common/` و `domains/`.
+فایل `tlkhoon-dns.sh` ساخته می‌شود، دستی ویرایش نکنید. منطق در `tools/installer-logic.sh` است و کانفیگ‌ها در `templates/`، `common/` و `domains/`.
 
 ```sh
-python3 tools/build-installer.py   # master-dns.sh را دوباره می‌سازد
-bash -n master-dns.sh              # بش معتبر می‌ماند
+python3 tools/build-installer.py   # tlkhoon-dns.sh را دوباره می‌سازد
+bash -n tlkhoon-dns.sh              # بش معتبر می‌ماند
 for t in tools/test-*.py; do python3 "$t"; done
 ```
 
