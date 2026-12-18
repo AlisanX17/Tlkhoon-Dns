@@ -70,26 +70,26 @@ git clone https://github.com/AlisanX17/Tlkhoon-Dns.git
 cd Tlkhoon-Dns
 
 python3 tools/build-installer.py
-sudo bash master-dns.sh
+sudo bash tlkhoon-dns.sh
 ```
 
 The installer asks which server role to configure. For a two-server setup, run it separately on each server and follow the prompts to pair them. For a single-server setup, choose the single-server option when prompted.
 
 ### Useful commands
 
-Run these from the repository directory after generating `master-dns.sh`:
+Run these from the repository directory after generating `tlkhoon-dns.sh`:
 
 | Command | Description |
 |:--|:--|
-| `sudo bash master-dns.sh --check` | Check system compatibility without making changes |
-| `sudo bash master-dns.sh --version` | Show installer version |
-| `sudo bash master-dns.sh --help` | Show available options |
-| `sudo bash master-dns.sh --uninstall` | Remove components managed by the installer |
+| `sudo bash tlkhoon-dns.sh --check` | Check system compatibility without making changes |
+| `sudo bash tlkhoon-dns.sh --version` | Show installer version |
+| `sudo bash tlkhoon-dns.sh --help` | Show available options |
+| `sudo bash tlkhoon-dns.sh --uninstall` | Remove components managed by the installer |
 
 ### Uninstall
 
 ```bash
-sudo bash master-dns.sh --uninstall
+sudo bash tlkhoon-dns.sh --uninstall
 ```
 
 The uninstaller asks for confirmation, stops the services it installed, removes its managed configuration, and restores backed-up files where available. The database and installed system packages are kept by default. Review the prompts carefully before confirming; deleting the database or purging packages is optional and can affect customer data or other software on the server.
@@ -100,7 +100,7 @@ After changing installer source files or templates, regenerate the standalone in
 
 ```bash
 python3 tools/build-installer.py
-bash -n master-dns.sh
+bash -n tlkhoon-dns.sh
 ```
 
 
