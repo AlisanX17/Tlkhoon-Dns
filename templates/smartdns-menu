@@ -27,7 +27,7 @@ esac
 if [ -f "$ETC/sync.env" ] && [ -f "$ETC/panel.env" ]; then role=single
 elif [ -f "$ETC/sync.env" ]; then role=relay
 elif [ -f "$ETC/panel.env" ]; then role=exit
-else echo "master dns is not installed on this machine" >&2; exit 1; fi
+else echo "Tlkhoon DNS is not installed on this machine" >&2; exit 1; fi
 VERSION="$(cat "$VERSION_FILE" 2>/dev/null || echo '?')"
 
 # ------------------------------------------------------------------ helpers
@@ -109,7 +109,7 @@ installer() {
     sure "download it from GitHub (v$VERSION) and run it?" || return 0
     f="$(mktemp)"
     if ! curl -fsSL -m 120 -o "$f" "$REPO/releases/download/v$VERSION/tlkhoon-dns.sh"; then
-        echo "  the download failed - fetch master-dns.sh v$VERSION yourself and run it with $*"
+        echo "  the download failed - fetch tlkhoon-dns.sh v$VERSION yourself and run it with $*"
         rm -f "$f"; pause; return 0
     fi
     run bash "$f" "$@"
@@ -120,7 +120,7 @@ update() {
     local f latest
     f="$(mktemp)"
     printf '\n  fetching the latest installer...\n'
-    if ! curl -fsSL -m 120 -o "$f" "https://raw.githubusercontent.com/AlsoAryan/Master-dns/main/master-dns.sh"; then
+    if ! curl -fsSL -m 120 -o "$f" "https://raw.githubusercontent.com/AlisanX17/Tlkhoon-Dns/main/tlkhoon-dns.sh"; then
         echo "  the download failed"; rm -f "$f"; pause; return 0
     fi
     latest="$(bash "$f" --version 2>/dev/null || echo '?')"
@@ -137,7 +137,7 @@ update() {
 
 uninstall() {
     local a
-    printf '  %sThis removes master dns from this machine.%s type uninstall to go ahead: ' "$Y" "$N"
+    printf '  %sThis removes Tlkhoon DNS from this machine.%s type uninstall to go ahead: ' "$Y" "$N"
     read -r a || exit 0
     [ "$a" = uninstall ] && installer --uninstall
 }
@@ -205,15 +205,15 @@ menu_tunnel() {
         'is it on, and carrying traffic?   (smartdns-tunnel)|run smartdns-tunnel' \
         'turn it off - plain TCP from now on   (smartdns-tunnel off)|sure "traffic goes straight to the exit from now on - go ahead?" && run smartdns-tunnel off' \
         'turn it back on   (smartdns-tunnel on)|run smartdns-tunnel on' \
-        'change it: transport, port, which end dials   (master-dns.sh --tunnel)|installer --tunnel'
+        'change it: transport, port, which end dials   (tlkhoon-dns.sh --tunnel)|installer --tunnel'
 }
 
 menu_install() {
     choose "Installation" \
-        "the version installed here: $VERSION   (master-dns.sh --version)|printf '\n  %s\n' \"\$VERSION\"; pause" \
+        "the version installed here: $VERSION   (tlkhoon-dns.sh --version)|printf '\n  %s\n' \"\$VERSION\"; pause" \
         'update to the latest version|update' \
         'get or renew a certificate   (smartdns-cert)|ask "domain" && run smartdns-cert "$REPLY"' \
-        'remove master dns from this machine   (master-dns.sh --uninstall)|uninstall'
+        'remove Tlkhoon DNS from this machine   (master-dns.sh --uninstall)|uninstall'
 }
 
 restart_all() {
@@ -253,7 +253,7 @@ main() {
             'installation, updates and certificates|menu_install'
         )
     fi
-    BACK=quit choose "master dns $VERSION - $role" "${items[@]}"
+    BACK=quit choose "Tlkhoon DNS $VERSION - $role" "${items[@]}"
 }
 
 main
