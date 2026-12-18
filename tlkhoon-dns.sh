@@ -40061,6 +40061,7 @@ exit 0
 #jungle.net
 #justpaste.it
 #jwplayer.com
+#k1-api.wbagora.com
 #k8s.io
 #kaggle.com
 #kaggle.net
@@ -40110,7 +40111,7 @@ exit 0
 #manus.im
 #manus.space
 #manuscdn.com
-#marketingplantform.google.com
+#marketingplatform.google.com
 #marketplace.visualstudio.com
 #marvelrivals.com
 #material.io
@@ -40261,6 +40262,7 @@ exit 0
 #popcap.com
 #postman.com
 #proandroiddev.com
+#prod-network-api.wbagora.com
 #ps5cel.np.dl.playstation.net
 #pscdn.co
 #psn.dl.playstation.net
@@ -41600,8 +41602,10 @@ exit 0
 #          "key": "wbgames",
 #          "label": "Warner — Mortal Kombat & MultiVersus",
 #          "domains": [
+#            "k1-api.wbagora.com",
 #            "mortalkombat.com",
 #            "multiversus.com",
+#            "prod-network-api.wbagora.com",
 #            "wbgames.com"
 #          ]
 #        },
@@ -42292,7 +42296,7 @@ exit 0
 #            "gstatic.com",
 #            "issuetracker.google.com",
 #            "labs.google",
-#            "marketingplantform.google.com",
+#            "marketingplatform.google.com",
 #            "notebooklm.google",
 #            "notebooklm.google.com",
 #            "optimize.google.com",
@@ -42877,9 +42881,12 @@ exit 0
 #            "chat-lw-nl-04.warthunder.com",
 #            "mgate-01.warthunder.com",
 #            "mgate-02.warthunder.com",
+#            "mgate-jupiter-01.enlisted.net",
+#            "mgate-jupiter-02.enlisted.net",
 #            "mgate-wtm-01.warthunder.com",
 #            "mgate-wtm-02.warthunder.com",
 #            "mgate-wtm-03.warthunder.com",
+#            "mgate-wtm-fallback-01.warthunder.com",
 #            "mgate20am-uk.warthunder.com",
 #            "mgate21am-uk.warthunder.com",
 #            "mgate32am-uk.warthunder.com",
