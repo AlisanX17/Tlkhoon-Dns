@@ -1050,7 +1050,7 @@ esac
 banner() {
     local cols="${COLUMNS:-}" c="" n=""
     paint() {
-        local ramp=(220 214 214 208 208 202) i=0 row
+        local ramp=(196 196 196 255 255 255) i=0 row
         for row in "$@"; do
             if [ -n "$c" ]; then printf '\033[1;38;5;%sm%s\033[0m\n' "${ramp[i % 6]}" "$row"
             else printf '%s\n' "$row"; fi
