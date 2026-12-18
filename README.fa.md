@@ -6,7 +6,7 @@
 
 **Tlkhoon-Dns** پروژه‌ای برای مدیریت سرویس DNS است که بخش‌های مدیریتی، حساب‌های مشتریان، پلن‌ها، گزارش مصرف و وضعیت سرویس را در یک رابط وب گرد هم می‌آورد.
 
-[English](README.md) · [راهنمای هویت بصری](docs/brand/README.md) · [مجوز](LICENSE)
+[English](README.md) · [راهنمای هویت بصری](docs/brand/README.md) · [راهنمای طراحی پنل](docs/brand/panel-guidelines.fa.md) · [مجوز](LICENSE)
 
 </div>
 
