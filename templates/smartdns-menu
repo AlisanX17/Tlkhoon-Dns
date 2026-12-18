@@ -1,5 +1,5 @@
 #!/bin/bash
-# smartdns-menu - every master dns command in one place, for when you do not
+# smartdns-menu - every Tlkhoon DNS command in one place, for when you do not
 # remember the name of the one you want.
 #
 # usage: sudo smartdns-menu
@@ -12,7 +12,7 @@ set -uo pipefail
 # somewhere else; nothing else sets them.
 ETC="${SMARTDNS_ETC:-/etc/smart-dns}"
 VERSION_FILE="${SMARTDNS_VERSION_FILE:-/var/lib/smart-dns/version}"
-REPO="https://github.com/AlsoAryan/Master-dns"
+REPO="https://github.com/AlisanX17/Tlkhoon-Dns"
 
 B=$'\e[1m'; D=$'\e[2m'; G=$'\e[32m'; Y=$'\e[33m'; N=$'\e[0m'
 [ -t 1 ] || { B=; D=; G=; Y=; N=; }
@@ -100,15 +100,15 @@ reset_counters() {
 # never upgrades anything along the way.
 installer() {
     local f
-    for f in /root/master-dns.sh "${SUDO_USER:+/home/$SUDO_USER/master-dns.sh}" ./master-dns.sh; do
+    for f in /root/tlkhoon-dns.sh "${SUDO_USER:+/home/$SUDO_USER/tlkhoon-dns.sh}" ./tlkhoon-dns.sh /root/master-dns.sh "${SUDO_USER:+/home/$SUDO_USER/master-dns.sh}" ./master-dns.sh; do
         if [ -n "$f" ] && [ -f "$f" ] && [ "$(bash "$f" --version 2>/dev/null)" = "$VERSION" ]; then
             run bash "$f" "$@"; return 0
         fi
     done
-    echo "  there is no copy of the installer for $VERSION on this machine."
+    echo "  there is no copy of the Tlkhoon DNS installer for $VERSION on this machine."
     sure "download it from GitHub (v$VERSION) and run it?" || return 0
     f="$(mktemp)"
-    if ! curl -fsSL -m 120 -o "$f" "$REPO/releases/download/v$VERSION/master-dns.sh"; then
+    if ! curl -fsSL -m 120 -o "$f" "$REPO/releases/download/v$VERSION/tlkhoon-dns.sh"; then
         echo "  the download failed - fetch master-dns.sh v$VERSION yourself and run it with $*"
         rm -f "$f"; pause; return 0
     fi
