@@ -434,6 +434,7 @@ jtvnw.net
 jungle.net
 justpaste.it
 jwplayer.com
+k1-api.wbagora.com
 k8s.io
 kaggle.com
 kaggle.net
@@ -483,7 +484,7 @@ manus.ai
 manus.im
 manus.space
 manuscdn.com
-marketingplantform.google.com
+marketingplatform.google.com
 marketplace.visualstudio.com
 marvelrivals.com
 material.io
@@ -634,6 +635,7 @@ polymer-project.org
 popcap.com
 postman.com
 proandroiddev.com
+prod-network-api.wbagora.com
 ps5cel.np.dl.playstation.net
 pscdn.co
 psn.dl.playstation.net
