@@ -1049,10 +1049,8 @@ esac
 # colour on a terminal, plain in a log.
 banner() {
     local cols="${COLUMNS:-}" c="" n=""
-    # Each row of the name in its own shade, violet down to cyan, on a terminal
-    # that has colour; the same rows, plain, in a log.
     paint() {
-        local ramp=(135 99 63 69 75 81) i=0 row
+        local ramp=(220 214 214 208 208 202) i=0 row
         for row in "$@"; do
             if [ -n "$c" ]; then printf '\033[1;38;5;%sm%s\033[0m\n' "${ramp[i % 6]}" "$row"
             else printf '%s\n' "$row"; fi
@@ -1062,32 +1060,14 @@ banner() {
     case "$cols" in ""|*[!0-9]*) cols="$(tput cols 2>/dev/null || echo 80)" ;; esac
     if [ -t 1 ]; then c=$'\033[1;36m'; n=$'\033[0m'; fi
     printf '\n%s' "$c"
-    if [ "$cols" -ge 100 ] 2>/dev/null; then
-        paint \
-        '  ███╗   ███╗  █████╗  ███████╗ ████████╗ ███████╗ ██████╗    ██████╗  ███╗   ██╗ ███████╗' \
-        '  ████╗ ████║ ██╔══██╗ ██╔════╝ ╚══██╔══╝ ██╔════╝ ██╔══██╗    ██╔══██╗ ████╗  ██║ ██╔════╝' \
-        '  ██╔████╔██║ ███████║ ███████╗    ██║    █████╗   ██████╔╝    ██║  ██║ ██╔██╗ ██║ ███████╗' \
-        '  ██║╚██╔╝██║ ██╔══██║ ╚════██║    ██║    ██╔══╝   ██╔══██╗    ██║  ██║ ██║╚██╗██║ ╚════██║' \
-        '  ██║ ╚═╝ ██║ ██║  ██║ ███████║    ██║    ███████╗ ██║  ██║    ██████╔╝ ██║ ╚████║ ███████║' \
-        '  ╚═╝     ╚═╝ ╚═╝  ╚═╝ ╚══════╝    ╚═╝    ╚══════╝ ╚═╝  ╚═╝    ╚═════╝  ╚═╝  ╚═══╝ ╚══════╝'
-    else
-        paint \
-        '  ███╗   ███╗  █████╗  ███████╗ ████████╗ ███████╗ ██████╗' \
-        '  ████╗ ████║ ██╔══██╗ ██╔════╝ ╚══██╔══╝ ██╔════╝ ██╔══██╗' \
-        '  ██╔████╔██║ ███████║ ███████╗    ██║    █████╗   ██████╔╝' \
-        '  ██║╚██╔╝██║ ██╔══██║ ╚════██║    ██║    ██╔══╝   ██╔══██╗' \
-        '  ██║ ╚═╝ ██║ ██║  ██║ ███████║    ██║    ███████╗ ██║  ██║' \
-        '  ╚═╝     ╚═╝ ╚═╝  ╚═╝ ╚══════╝    ╚═╝    ╚══════╝ ╚═╝  ╚═╝'
-        printf '\n'
-        paint \
-        '      ██████╗  ███╗   ██╗ ███████╗' \
-        '      ██╔══██╗ ████╗  ██║ ██╔════╝' \
-        '      ██║  ██║ ██╔██╗ ██║ ███████╗' \
-        '      ██║  ██║ ██║╚██╗██║ ╚════██║' \
-        '      ██████╔╝ ██║ ╚████║ ███████║' \
-        '      ╚═════╝  ╚═╝  ╚═══╝ ╚══════╝'
-    fi
-    printf '%s\n  %ssmart DNS for Iran, version %s%s\n' "$n" "${B:-}" "$VERSION" "$n"
+    paint \
+        '  ████████╗ ██╗     ██╗  ██╗ ██████╗  ██████╗ ███╗   ██╗' \
+        '  ╚══██╔══╝ ██║     ██║ ██╔╝██╔═══██╗██╔═══██╗████╗  ██║' \
+        '     ██║    ██║     █████╔╝ ██║   ██║██║   ██║██╔██╗ ██║' \
+        '     ██║    ██║     ██╔═██╗ ██║   ██║██║   ██║██║╚██╗██║' \
+        '     ██║    ███████╗██║  ██╗╚██████╔╝╚██████╔╝██║ ╚████║' \
+        '     ╚═╝    ╚══════╝╚═╝  ╚═╝ ╚═════╝  ╚═════╝ ╚═╝  ╚═══╝'
+    printf '%s\n  %sTlkhoon DNS for Iran, version %s%s\n' "$n" "${B:-}" "$VERSION" "$n"
 }
 # ---------------------------------------------------------------- system check
 # What this machine is, before anything is changed: a line each for the things
@@ -1619,22 +1599,19 @@ valid_ip() {
 ROLE="${ROLE:-}"; PEER_IP="${PEER_IP:-}"; SELF_IP="${SELF_IP:-}"
 
 if [ -z "$ROLE" ]; then
-    printf '\n%sWelcome.%s This sets up Tlkhoon DNS on this server, in about five minutes.\n' "$B" "$N"
-    printf '  You will be asked a few simple questions; pressing Enter takes the suggested answer.\n'
-    printf '\n%sWhich server is this?%s\n\n' "$B" "$N"
-    printf '  1) Iran server          your customers use this one as their DNS\n'
-    printf '  2) Abroad server        the main one: it holds the control panel\n'
-    printf '  3) One server only      a single server abroad does everything - good for a first try\n'
-    printf '  4) Extra abroad server  adds more capacity to a panel you already have\n\n'
-    printf '  %sNot sure?%s Set up the abroad server (2) first, then the Iran server (1).\n\n' "$D" "$N"
+    printf '\n%sWhich side is this machine?%s\n\n' "$B" "$N"
+    printf '  1) relay  - the server inside Iran, the one clients point their DNS at\n'
+    printf '  2) exit   - the server abroad, which reaches the blocked sites\n'
+    printf '  3) single - both on one server abroad, with no relay in Iran\n'
+    printf '  4) node   - another exit abroad, joined to the panel on an exit\n\n'
     while :; do
-        read -r -p "  your choice [1/2/3/4]: " answer
+        read -r -p "  choice [1/2/3/4]: " answer
         case "$answer" in
             1|relay)  ROLE=relay;  break ;;
             2|exit)   ROLE=exit;   break ;;
             3|single) ROLE=single; break ;;
             4|node)   ROLE=node;   break ;;
-            *) warn "please type 1, 2, 3 or 4" ;;
+            *) warn "answer 1, 2, 3 or 4" ;;
         esac
     done
 fi
