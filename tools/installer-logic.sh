@@ -10,8 +10,8 @@
 # address of the other. Safe to re-run: configs are backed up, and a step that
 # would change nothing does nothing.
 #
-#   sudo bash master-dns.sh              install or update this machine
-#   sudo bash master-dns.sh --uninstall  put the machine back as it was
+#   sudo bash tlkhoon-dns.sh              install or update this machine
+#   sudo bash tlkhoon-dns.sh --uninstall  put the machine back as it was
 #
 # HTTPS for the panels is optional and asks for nothing but a domain name. A
 # certificate is obtained and renewed automatically, proved over port 80 - so
@@ -814,7 +814,7 @@ exit_upstreams() {
     local line name here there tmp
     tmp="$(mktemp)"
     {
-        printf '# The way to the exit - written by master dns: the installer, and\n'
+        printf '# The way to the exit - written by Tlkhoon DNS: the installer, and\n'
         printf "# smartdns-sync when the admin panel turns this relay's tunnel on or off.\n"
         for line in "https $TUNNEL_LOCAL_HTTPS 443" "http $TUNNEL_LOCAL_HTTP 80" \
                     "spotify $TUNNEL_LOCAL_SPOTIFY 4070" "blizzard $TUNNEL_LOCAL_BLIZZARD 1119"; do
@@ -864,7 +864,7 @@ tunnel_toml() {
                 -subj "/CN=${PANEL_DOMAIN:-localhost}" -keyout "$k" -out "$c" >/dev/null 2>&1 || true
         fi ;;
     esac
-    printf "# written by master dns: the installer, or the admin panel's relays card\n"
+    printf "# written by Tlkhoon DNS: the installer, or the admin panel's relays card\n"
     if [ "$TUNNEL_DIRECTION" = l3 ]; then
         # The relay dials and keeps the same five ports on its loopback as
         # every other tunnel, each going to the exit's own port at the far
@@ -955,7 +955,7 @@ apply_tunnel() {
         mkdir -p /etc/nftables.d
         note_file "$TUNNEL_NFT"
         cat > "$TUNNEL_NFT" <<EOF
-# written by master dns: the tunnel's port answers $peer only
+# written by Tlkhoon DNS: the tunnel's port answers $peer only
 table inet smartdns_tunnel
 delete table inet smartdns_tunnel
 table inet smartdns_tunnel {
@@ -1017,7 +1017,7 @@ note_file() {
 case "${1:-}" in
     --version|-V) printf '%s\n' "$VERSION"; exit 0 ;;
     --help|-h)
-        printf 'master dns %s\n\n' "$VERSION"
+        printf 'Tlkhoon DNS %s\n\n' "$VERSION"
         printf 'usage: sudo bash %s [--check | --uninstall | --tunnel]\n\n' "$0"
         printf '  no arguments   install or update this machine\n'
         printf '  --check        look at this machine and say what an install would meet; change nothing\n'
@@ -1150,7 +1150,7 @@ esac
 # install with twenty configs missing.
 [ "$(tail -n 1 "$SELF")" = "#__MASTER_DNS_COMPLETE__" ] || die "this file is incomplete - the
     download stopped early. Fetch it again:
-        curl -fsSLO https://raw.githubusercontent.com/AlsoAryan/Master-dns/main/master-dns.sh"
+        curl -fsSLO https://raw.githubusercontent.com/AlisanX17/Tlkhoon-Dns/main/tlkhoon-dns.sh"
 command -v apt-get >/dev/null 2>&1 || die "this installer expects Debian or Ubuntu"
 
 # ---------------------------------------------------------------- uninstall
@@ -1474,7 +1474,7 @@ if [ -n "$INSTALLED_VERSION" ] && [ "$INSTALLED_VERSION" != "$VERSION" ]; then
         warn "this file is OLDER than what is installed."
         warn "installing it will put old configs over new ones, and this"
         warn "script has no way to undo what a later version did."
-        warn "the newest is at github.com/AlsoAryan/Master-dns/releases"
+        warn "the newest is at github.com/AlisanX17/Tlkhoon-Dns/releases"
         answer=n
     else
         warn "this will upgrade this machine from $INSTALLED_VERSION to $VERSION."
@@ -1619,7 +1619,7 @@ valid_ip() {
 ROLE="${ROLE:-}"; PEER_IP="${PEER_IP:-}"; SELF_IP="${SELF_IP:-}"
 
 if [ -z "$ROLE" ]; then
-    printf '\n%sWelcome.%s This sets up Master DNS on this server, in about five minutes.\n' "$B" "$N"
+    printf '\n%sWelcome.%s This sets up Tlkhoon DNS on this server, in about five minutes.\n' "$B" "$N"
     printf '  You will be asked a few simple questions; pressing Enter takes the suggested answer.\n'
     printf '\n%sWhich server is this?%s\n\n' "$B" "$N"
     printf '  1) Iran server          your customers use this one as their DNS\n'
@@ -3039,7 +3039,7 @@ if [ "$fail" = 0 ]; then
     fi
     timeline
     printf '  %s+----------------------------------------------+%s\n' "$C" "$N"
-    printf '  %s|%s  %sMaster DNS%s is ready  -  %-9s v%-10s %s|%s\n' "$C" "$N" "$B" "$N" \
+    printf '  %s|%s  %sTlkhoon DNS%s is ready  -  %-9s v%-10s %s|%s\n' "$C" "$N" "$B" "$N" \
            "$ROLE" "$VERSION" "$C" "$N"
     printf '  %s|%s  %s%d steps in %ds%s%-30s%s|%s\n' "$C" "$N" "$D" "$STEP_N" \
            "$(( $(date +%s) - T_START ))" "$N" "" "$C" "$N"
