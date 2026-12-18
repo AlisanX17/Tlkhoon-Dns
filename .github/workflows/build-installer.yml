@@ -32,10 +32,10 @@ jobs:
           bash -n master-dns.sh
       - name: Commit generated installers
         run: |
-          if ! git diff --quiet -- tlkhoon-dns.sh master-dns.sh; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add tlkhoon-dns.sh master-dns.sh
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f tlkhoon-dns.sh master-dns.sh
+          if ! git diff --cached --quiet; then
             git commit -m "Build standalone installers"
             git push
           fi
