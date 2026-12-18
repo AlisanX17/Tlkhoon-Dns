@@ -39,9 +39,9 @@
 اگر ربات را جای دیگری جز سرور خارج می‌خواهید، روی آن سرور:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/AlisanX17/Tlkhoon-Dns/main/examples/telegram-bot/bot.py -o /usr/local/bin/tlkhoon-dns-bot
-curl -fsSL https://raw.githubusercontent.com/AlisanX17/Tlkhoon-Dns/main/examples/telegram-bot/tlkhoon-dns-bot.service -o /etc/systemd/system/master-dns-bot.service
-curl -fsSL https://raw.githubusercontent.com/AlisanX17/Tlkhoon-Dns/main/examples/telegram-bot/bot.env.example -o /etc/tlkhoon-dns-bot.env
+curl -fsSL https://raw.githubusercontent.com/AlisanX17/Tlkhoon-Dns/main/examples/telegram-bot/bot.py -o /usr/local/bin/master-dns-bot
+curl -fsSL https://raw.githubusercontent.com/AlisanX17/Tlkhoon-Dns/main/examples/telegram-bot/master-dns-bot.service -o /etc/systemd/system/master-dns-bot.service
+curl -fsSL https://raw.githubusercontent.com/AlisanX17/Tlkhoon-Dns/main/examples/telegram-bot/bot.env.example -o /etc/master-dns-bot.env
 chmod 600 /etc/master-dns-bot.env
 ```
 
