@@ -213,7 +213,7 @@ menu_install() {
         "the version installed here: $VERSION   (tlkhoon-dns.sh --version)|printf '\n  %s\n' \"\$VERSION\"; pause" \
         'update to the latest version|update' \
         'get or renew a certificate   (smartdns-cert)|ask "domain" && run smartdns-cert "$REPLY"' \
-        'remove Tlkhoon DNS from this machine   (master-dns.sh --uninstall)|uninstall'
+        'remove Tlkhoon DNS from this machine   (tlkhoon-dns.sh --uninstall)|uninstall'
 }
 
 restart_all() {
