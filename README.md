@@ -60,18 +60,14 @@ The visual system includes light and dark foundations, several accent palettes, 
 
 ## Installation
 
-The installer is generated from the source files in this repository. On an Ubuntu or Debian server with root access, run:
+On an Ubuntu or Debian server, install with these two commands:
 
 ```bash
-sudo apt-get update
-sudo apt-get install -y git python3
-
-git clone https://github.com/AlisanX17/Tlkhoon-Dns.git
-cd Tlkhoon-Dns
-
-python3 tools/build-installer.py
+curl -fsSLO https://raw.githubusercontent.com/AlisanX17/Tlkhoon-Dns/main/tlkhoon-dns.sh
 sudo bash tlkhoon-dns.sh
 ```
+
+The standalone installer is built automatically from the source files whenever installer components are updated.
 
 The installer asks which server role to configure. For a two-server setup, run it separately on each server and follow the prompts to pair them. For a single-server setup, choose the single-server option when prompted.
 
