@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 128" role="img" aria-labelledby="title desc">
+<title id="title">Tlkhoon-Dns</title><desc id="desc">Emerald geometric T mark with connected DNS nodes and wordmark.</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#34d399"/><stop offset="1" stop-color="#059669"/></linearGradient></defs>
+<rect x="8" y="8" width="112" height="112" rx="30" fill="#0b1714"/>
+<path d="M34 37h60v15H72v48H56V52H34z" fill="url(#g)"/>
+<circle cx="91" cy="91" r="7" fill="#a7f3d0"/><path d="M72 82l13 7" stroke="#a7f3d0" stroke-width="4" stroke-linecap="round"/>
+<text x="144" y="82" fill="#e8f3ef" font-family="Inter,Arial,sans-serif" font-size="49" font-weight="700" letter-spacing="-1.8">Tlkhoon<tspan fill="#34d399">-Dns</tspan></text>
+</svg>
