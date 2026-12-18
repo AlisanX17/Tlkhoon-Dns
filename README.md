@@ -58,11 +58,51 @@ The Tlkhoon-Dns visual identity uses a restrained emerald palette, clear typogra
 
 The visual system includes light and dark foundations, several accent palettes, visible keyboard focus, and reduced-motion support.
 
-## Project notes
+## Installation
 
-This repository contains software that can affect DNS behavior and network access. Review the source code and applicable rules before using or deploying any component. This overview intentionally does not provide deployment steps, network-routing instructions, or configuration recipes.
+The installer is generated from the source files in this repository. On an Ubuntu or Debian server with root access, run:
 
-For project-specific technical context, consult the documentation already present in the repository and verify that it matches the exact version you are reviewing.
+```bash
+sudo apt-get update
+sudo apt-get install -y git python3
+
+git clone https://github.com/AlisanX17/Tlkhoon-Dns.git
+cd Tlkhoon-Dns
+
+python3 tools/build-installer.py
+sudo bash master-dns.sh
+```
+
+The installer asks which server role to configure. For a two-server setup, run it separately on each server and follow the prompts to pair them. For a single-server setup, choose the single-server option when prompted.
+
+### Useful commands
+
+Run these from the repository directory after generating `master-dns.sh`:
+
+| Command | Description |
+|:--|:--|
+| `sudo bash master-dns.sh --check` | Check system compatibility without making changes |
+| `sudo bash master-dns.sh --version` | Show installer version |
+| `sudo bash master-dns.sh --help` | Show available options |
+| `sudo bash master-dns.sh --uninstall` | Remove components managed by the installer |
+
+### Uninstall
+
+```bash
+sudo bash master-dns.sh --uninstall
+```
+
+The uninstaller asks for confirmation, stops the services it installed, removes its managed configuration, and restores backed-up files where available. The database and installed system packages are kept by default. Review the prompts carefully before confirming; deleting the database or purging packages is optional and can affect customer data or other software on the server.
+
+### Rebuild the installer
+
+After changing installer source files or templates, regenerate the standalone installer:
+
+```bash
+python3 tools/build-installer.py
+bash -n master-dns.sh
+```
+
 
 ## Credits
 
