@@ -140,3 +140,4 @@ if __name__ == "__main__":
     main()
 
 # The generated standalone files are published by the GitHub Actions workflow.
+# Installer menu and banner changes are included in every generated release.
