@@ -130,6 +130,7 @@ update() {
     else
         sure "upgrade this $role to $latest?" || { rm -f "$f"; return 0; }
     fi
+    cp "$f" /root/tlkhoon-dns.sh 2>/dev/null || true
     cp "$f" /root/master-dns.sh 2>/dev/null || true
     run bash "$f"
     rm -f "$f"
