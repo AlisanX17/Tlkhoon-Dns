@@ -104,10 +104,10 @@ PY
 # It still holds customers' addresses and usernames: those are what the logs
 # are about, and the reader is told so.
 if [ -n "$report" ]; then
-    out="${SMARTDNS_REPORT_DIR:-/tmp}/master-dns-report-$role-$(date -u +%Y%m%d-%H%M%S).txt"
+    out="${SMARTDNS_REPORT_DIR:-/tmp}/tlkhoon-dns-report-$role-$(date -u +%Y%m%d-%H%M%S).txt"
     umask 077
     {
-        echo "master dns report - $role - $(date -u '+%F %T') UTC"
+        echo "Tlkhoon DNS report - $role - $(date -u '+%F %T') UTC"
         echo "version  $(cat /var/lib/smart-dns/version 2>/dev/null || echo '?')"
         echo "system   $(. /etc/os-release 2>/dev/null; echo "${PRETTY_NAME:-?}"), kernel $(uname -r)"
         echo "up       $(uptime -p 2>/dev/null || echo '?')"
