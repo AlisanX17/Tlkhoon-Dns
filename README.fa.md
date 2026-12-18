@@ -42,18 +42,14 @@
 
 ## نصب
 
-نصاب از فایل‌های منبع همین مخزن ساخته می‌شود. روی سرور Ubuntu یا Debian با دسترسی root اجرا کنید:
+روی سرور Ubuntu یا Debian فقط این دو دستور را اجرا کنید:
 
 ```bash
-sudo apt-get update
-sudo apt-get install -y git python3
-
-git clone https://github.com/AlisanX17/Tlkhoon-Dns.git
-cd Tlkhoon-Dns
-
-python3 tools/build-installer.py
+curl -fsSLO https://raw.githubusercontent.com/AlisanX17/Tlkhoon-Dns/main/tlkhoon-dns.sh
 sudo bash tlkhoon-dns.sh
 ```
+
+فایل نصاب مستقل به‌صورت خودکار از روی فایل‌های منبع ساخته و در مخزن منتشر می‌شود.
 
 نصاب نوع سرور را از شما می‌پرسد. برای راه‌اندازی دو سرور، همین مراحل را جداگانه روی هر دو سرور اجرا کنید و طبق راهنمای نصاب آن‌ها را به هم متصل کنید. برای راه‌اندازی تک‌سرور، گزینهٔ مربوط به یک سرور را انتخاب کنید.
 
