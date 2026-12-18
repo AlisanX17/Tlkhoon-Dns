@@ -138,3 +138,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# The generated standalone files are published by the GitHub Actions workflow.
