@@ -128,11 +128,11 @@ def main():
     # identical compatibility alias for existing automation and installations.
     for filename in ("tlkhoon-dns.sh", "master-dns.sh"):
         dest = os.path.join(ROOT, filename)
-        with io.open(dest, "w", encoding="utf-8", newline="\\n") as fh:
+        with io.open(dest, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text)
         os.chmod(dest, 0o755)
     print("wrote tlkhoon-dns.sh (+ legacy master-dns.sh alias): %d lines, %d KB, %d payloads"
-          % (text.count("\\n") + 1, len(text) // 1024,
+          % (text.count("\n") + 1, len(text) // 1024,
              len(PAYLOADS) + len(BINARY_PAYLOADS)))
 
 
