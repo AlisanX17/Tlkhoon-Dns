@@ -1,0 +1,41 @@
+name: Build standalone installers
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/build-installer.py"
+      - "tools/installer-logic.sh"
+      - "common/**"
+      - "templates/**"
+      - "domains/**"
+      - "examples/telegram-bot/**"
+      - ".github/workflows/build-installer.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Build standalone installers
+        run: |
+          python3 tools/build-installer.py
+          bash -n tlkhoon-dns.sh
+          bash -n master-dns.sh
+      - name: Commit generated installers
+        run: |
+          if ! git diff --quiet -- tlkhoon-dns.sh master-dns.sh; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add tlkhoon-dns.sh master-dns.sh
+            git commit -m "Build standalone installers"
+            git push
+          fi
