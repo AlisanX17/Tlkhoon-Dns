@@ -26,6 +26,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
+      - name: Check panel theme and branding
+        run: python3 tools/test-theme.py
       - name: Build standalone installers
         run: |
           python3 tools/build-installer.py
