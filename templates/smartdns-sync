@@ -4023,7 +4023,7 @@ FX_CSS = LATIN_FACE + """
 /* TLKHOON — botanical interface, lean rendering profile */
 :root{font-family:Estedad,Tahoma,Vazirmatn,system-ui,sans-serif;font-synthesis:none;text-rendering:optimizeLegibility}
 html{scroll-behavior:smooth}
-body{font-family:Estedad,Tahoma,Vazirmatn,system-ui,sans-serif;font-weight:560;line-height:1.8;
+body{display:block;padding:0;min-height:100vh;font-family:Estedad,Tahoma,Vazirmatn,system-ui,sans-serif;font-weight:560;line-height:1.8;
  background:radial-gradient(ellipse at 88% 0%,color-mix(in srgb,var(--accent) 11%,transparent),transparent 36%),
  radial-gradient(ellipse at 4% 92%,color-mix(in srgb,var(--accent2) 7%,transparent),transparent 30%),var(--bg);
  color:var(--fg);min-height:100vh}
@@ -4190,7 +4190,7 @@ footer{color:var(--faint);font-size:11px;font-weight:650}
 .stage>.card h2{margin-top:22px;font-size:15px;font-weight:850}
 .stage .icon{width:58px;height:58px;margin:0 auto 15px;display:grid;place-items:center;
  border-radius:16px;background:color-mix(in srgb,var(--accent) 9%,var(--card));
- border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line));font-size:0}
+ border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line));font-size:24px}
 .stage .icon svg{width:42px;height:42px}
 .stage .dns,.stage .tile{padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--bg)}
 .stage .big{border-radius:11px;border:1px solid var(--line2);background:var(--card);font-weight:850}
@@ -4584,13 +4584,44 @@ def user_page(inner):
         inner = one_server_words(inner)
     return ("""<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel='icon' type='image/svg+xml' href='data:image/svg+xml,%%3Csvg xmlns=%%22http://www.w3.org/2000/svg%%22 viewBox=%%220 0 48 48%%22%%3E%%3Cg fill=%%22none%%22 stroke=%%22seagreen%%22 stroke-width=%%222.1%%22 stroke-linecap=%%22round%%22 stroke-linejoin=%%22round%%22%%3E%%3Cpath d=%%22M23.5 43C23 32 25 20 32 6%%22/%%3E%%3Cpath d=%%22M26.5 27C17.5 29 10 24.5 8 17c8.5-2 16 1.5 18.5 10Z%%22/%%3E%%3Cpath d=%%22M29 20C27.5 12.5 32 6.5 40 4c1 8-3 14-11 16Z%%22/%%3E%%3Cpath d=%%22M22.5 36C14 39 7.5 35.5 5 29c8-2.5 14.5.5 17.5 7Z%%22/%%3E%%3Cpath d=%%22M27 29c2-7 8-10.5 15-9-1 7.5-6.5 11-15 9Z%%22/%%3E%%3C/g%%3E%%3C/svg%%3E'/>🌐</div><h1>%s</h1>"
+<link rel='icon' type='image/svg+xml' href='data:image/svg+xml,%%3Csvg xmlns=%%22http://www.w3.org/2000/svg%%22 viewBox=%%220 0 48 48%%22%%3E%%3Cg fill=%%22none%%22 stroke=%%22seagreen%%22 stroke-width=%%222.1%%22 stroke-linecap=%%22round%%22 stroke-linejoin=%%22round%%22%%3E%%3Cpath d=%%22M23.5 43C23 32 25 20 32 6%%22/%%3E%%3Cpath d=%%22M26.5 27C17.5 29 10 24.5 8 17c8.5-2 16 1.5 18.5 10Z%%22/%%3E%%3Cpath d=%%22M29 20C27.5 12.5 32 6.5 40 4c1 8-3 14-11 16Z%%22/%%3E%%3Cpath d=%%22M22.5 36C14 39 7.5 35.5 5 29c8-2.5 14.5 0.5 17.5 7Z%%22/%%3E%%3Cpath d=%%22M27 29c2-7 8-10.5 15-9-1 7.5-6.5 11-15 9Z%%22/%%3E%%3C/g%%3E%%3C/svg%%3E'/>
+<title>%s · Tlkhoon-Dns</title>%s<style>%s</style></head><body><header class="top">%s<div class="tools">%s</div></header>
+<main class="stage"><div class="card">%s</div>%s</main>%s</body></html>"""
+            % (html.escape(brand()), THEME_HEAD, USER_CSS, brand_html(), THEME_BUTTON,
+               inner, footer_html(), COPY_JS))
+
+
+# A Persian keyboard types these, and the address box should not care.
+DIGITS = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩٫", "01234567890123456789.")
+
+
+def typed_ip(text):
+    """An address the customer typed by hand: (address, "") or ("", why).
+
+    The exit refuses one that belongs to another account, so what is left for
+    here is everything that could never be somebody's internet connection - a
+    private or reserved address, or one of this service's own two machines.
+    """
+    text = (text or "").translate(DIGITS).strip()
+    try:
+        addr = ipaddress.IPv4Address(text)
+    except ValueError:
+        return "", "این آی‌پی درست نیست — چهار عدد با نقطه، مثل 5.123.45.67"
+    if not addr.is_global or addr.is_multicast:
+        return "", ("این آی‌پی عمومی نیست. آی‌پی اینترنت خود را بنویسید، "
+                    "نه آی‌پی داخل شبکهٔ خانه (مثل 192.168...)")
+    if str(addr) in ((CFG or {}).get("SELF_IP"), (CFG or {}).get("PANEL_HOST")):
+        return "", "این آی‌پی مال سرورهای خود سرویس است"
+    return str(addr), ""
+def landing(banner=""):
+    return (banner +
+            "<div class='icon'>%s</div><h1>%s</h1>"
             "<p class='sub'>برای دیدن حساب و ثبت آی‌پی وارد شوید.</p>"
             "<a class='btn' href='/login'>ورود</a>"
             "<a class='btn ghost' href='/signup'>ثبت‌نام</a>"
             "<p class='note'>از همان اینترنتی وارد شوید که می‌خواهید سرویس "
             "روی آن کار کند — آی‌پی همان اتصال ثبت می‌شود.</p>"
-            % html.escape(brand()))
+            % (LOGO_SVG, html.escape(brand())))
 
 
 REF_RE = re.compile(r"[A-Za-z0-9]{6,16}")
