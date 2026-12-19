@@ -10,6 +10,7 @@ on:
       - "common/**"
       - "templates/**"
       - "tools/test-theme.py"
+      - "tools/test-admin-definitions.py"
       - "domains/**"
       - "examples/telegram-bot/**"
       - ".github/workflows/build-installer.yml"
@@ -32,6 +33,7 @@ jobs:
       - name: Build standalone installers
         run: |
           python3 tools/build-installer.py
+          python3 tools/test-admin-definitions.py
           bash -n tlkhoon-dns.sh
           bash -n master-dns.sh
       - name: Commit generated installers
