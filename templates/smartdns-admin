@@ -5156,7 +5156,7 @@ def app_version():
 
 
 # The mark: a rounded tile in the accent colours with an M cut through it.
-LOGO_SVG = ("<svg viewBox='0 0 48 48' role='img' aria-label='برگ تلخون' xmlns='http://www.w3.org/2000/svg'><g fill='none' stroke='var(--accent)' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'><path d='M23.5 43C23 32 25 20 32 6'/><path d='M26.5 27C17.5 29 10 24.5 8 17c8.5-2 16 1.5 18.5 10Z'/><path d='M29 20C27.5 12.5 32 6.5 40 4c1 8-3 14-11 16Z'/><path d='M22.5 36C14 39 7.5 35.5 5 29c8-2.5 14.5.5 17.5 7Z'/><path d='M27 29c2-7 8-10.5 15-9-1 7.5-6.5 11-15 9Z'/><path d='m12 19 12 7m8-7 6-11M9 31l11 4m15-7 6-6'/></g></svg>")
+LOGO_SVG = ("<svg viewBox='0 0 48 48' role='img' aria-label='برگ تلخون' xmlns='http://www.w3.org/2000/svg'><g fill='none' stroke='var(--accent)' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'><path d='M23.5 43C23 32 25 20 32 6'/><path d='M26.5 27C17.5 29 10 24.5 8 17c8.5-2 16 1.5 18.5 10Z'/><path d='M29 20C27.5 12.5 32 6.5 40 4c1 8-3 14-11 16Z'/><path d='M22.5 36C14 39 7.5 35.5 5 29c8-2.5 14.5 0.5 17.5 7Z'/><path d='M27 29c2-7 8-10.5 15-9-1 7.5-6.5 11-15 9Z'/><path d='m12 19 12 7m8-7 6-11M9 31l11 4m15-7 6-6'/></g></svg>")
 
 
 def brand_html():
@@ -8228,7 +8228,7 @@ def page(title, body, cfg, active="", msg=None, msg_kind="good"):
         body, banner = one_server_words(body), one_server_words(banner)
     return ("""<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel='icon' type='image/svg+xml' href='data:image/svg+xml,%%3Csvg xmlns=%%22http://www.w3.org/2000/svg%%22 viewBox=%%220 0 48 48%%22%%3E%%3Cg fill=%%22none%%22 stroke=%%22seagreen%%22 stroke-width=%%222.1%%22 stroke-linecap=%%22round%%22 stroke-linejoin=%%22round%%22%%3E%%3Cpath d=%%22M23.5 43C23 32 25 20 32 6%%22/%%3E%%3Cpath d=%%22M26.5 27C17.5 29 10 24.5 8 17c8.5-2 16 1.5 18.5 10Z%%22/%%3E%%3Cpath d=%%22M29 20C27.5 12.5 32 6.5 40 4c1 8-3 14-11 16Z%%22/%%3E%%3Cpath d=%%22M22.5 36C14 39 7.5 35.5 5 29c8-2.5 14.5.5 17.5 7Z%%22/%%3E%%3Cpath d=%%22M27 29c2-7 8-10.5 15-9-1 7.5-6.5 11-15 9Z%%22/%%3E%%3C/g%%3E%%3C/svg%%3E'/>خروج</a></nav></aside>
+<link rel='icon' type='image/svg+xml' href='data:image/svg+xml,%%3Csvg xmlns=%%22http://www.w3.org/2000/svg%%22 viewBox=%%220 0 48 48%%22%%3E%%3Cg fill=%%22none%%22 stroke=%%22seagreen%%22 stroke-width=%%222.1%%22 stroke-linecap=%%22round%%22 stroke-linejoin=%%22round%%22%%3E%%3Cpath d=%%22M23.5 43C23 32 25 20 32 6%%22/%%3E%%3Cpath d=%%22M26.5 27C17.5 29 10 24.5 8 17c8.5-2 16 1.5 18.5 10Z%%22/%%3E%%3Cpath d=%%22M29 20C27.5 12.5 32 6.5 40 4c1 8-3 14-11 16Z%%22/%%3E%%3Cpath d=%%22M22.5 36C14 39 7.5 35.5 5 29c8-2.5 14.5 0.5 17.5 7Z%%22/%%3E%%3Cpath d=%%22M27 29c2-7 8-10.5 15-9-1 7.5-6.5 11-15 9Z%%22/%%3E%%3C/g%%3E%%3C/svg%%3E'/>خروج</a></nav></aside>
 <main class="wrap"><div class="topbar"><h1>%s</h1><div class="tools">%s</div></div>
 %s%s%s</main></div>%s</body></html>""" % (html.escape(title), THEME_HEAD,
                                  font_face("/" + cfg["ADMIN_PATH"]) + CSS,
@@ -8244,7 +8244,7 @@ def login_page(cfg, error=None):
     # which after a bookmark to a page that has moved is not the panel.
     return """<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel='icon' type='image/svg+xml' href='data:image/svg+xml,%%3Csvg xmlns=%%22http://www.w3.org/2000/svg%%22 viewBox=%%220 0 48 48%%22%%3E%%3Cg fill=%%22none%%22 stroke=%%22seagreen%%22 stroke-width=%%222.1%%22 stroke-linecap=%%22round%%22 stroke-linejoin=%%22round%%22%%3E%%3Cpath d=%%22M23.5 43C23 32 25 20 32 6%%22/%%3E%%3Cpath d=%%22M26.5 27C17.5 29 10 24.5 8 17c8.5-2 16 1.5 18.5 10Z%%22/%%3E%%3Cpath d=%%22M29 20C27.5 12.5 32 6.5 40 4c1 8-3 14-11 16Z%%22/%%3E%%3Cpath d=%%22M22.5 36C14 39 7.5 35.5 5 29c8-2.5 14.5.5 17.5 7Z%%22/%%3E%%3Cpath d=%%22M27 29c2-7 8-10.5 15-9-1 7.5-6.5 11-15 9Z%%22/%%3E%%3C/g%%3E%%3C/svg%%3E'/>-</span>"
+<link rel='icon' type='image/svg+xml' href='data:image/svg+xml,%%3Csvg xmlns=%%22http://www.w3.org/2000/svg%%22 viewBox=%%220 0 48 48%%22%%3E%%3Cg fill=%%22none%%22 stroke=%%22seagreen%%22 stroke-width=%%222.1%%22 stroke-linecap=%%22round%%22 stroke-linejoin=%%22round%%22%%3E%%3Cpath d=%%22M23.5 43C23 32 25 20 32 6%%22/%%3E%%3Cpath d=%%22M26.5 27C17.5 29 10 24.5 8 17c8.5-2 16 1.5 18.5 10Z%%22/%%3E%%3Cpath d=%%22M29 20C27.5 12.5 32 6.5 40 4c1 8-3 14-11 16Z%%22/%%3E%%3Cpath d=%%22M22.5 36C14 39 7.5 35.5 5 29c8-2.5 14.5 0.5 17.5 7Z%%22/%%3E%%3Cpath d=%%22M27 29c2-7 8-10.5 15-9-1 7.5-6.5 11-15 9Z%%22/%%3E%%3C/g%%3E%%3C/svg%%3E'/>-</span>"
     pct = min(100, int(100.0 * used / total))
     cls = "hot" if pct >= 90 else ("warn" if pct >= 75 else "")
     return ("%d%% <span class='muted'>(%s از %s)</span>"
