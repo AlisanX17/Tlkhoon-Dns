@@ -155,6 +155,24 @@ print("the password drawer's arrow is an arrow")
 check("closed", "details.pw>summary::before{content:'▸'" in sync.USER_CSS)
 check("open", "details.pw[open]>summary::before{content:'▾'}" in sync.USER_CSS)
 
+print("the complete redesign")
+check("both panels use the same custom geometric emblem",
+      admin.LOGO_SVG == sync.LOGO_SVG and "Tlkhoon emblem" in admin.LOGO_SVG
+      and "M5.5 7h21" not in admin.LOGO_SVG)
+check("the old single-letter watermark is gone",
+      "content:'T'" not in admin.FX_CSS and "content:'T'" not in sync.FX_CSS)
+check("the full new interface layer is shared by both panels",
+      "TLKHOON / ATLAS INTERFACE" in admin.FX_CSS
+      and "TLKHOON / ATLAS INTERFACE" in sync.FX_CSS)
+for label, css in (("admin", admin.CSS), ("customer", sync.USER_CSS)):
+    check("%s: redesigned navigation and action hierarchy" % label,
+          ".side nav a.on" in css and "button.del" in css and "button.ghost" in css)
+    check("%s: responsive tables and customer layouts" % label,
+          "table{border-collapse" in css and ".stage>.card:has(>.row)" in css
+          and "@media(max-width:700px)" in css)
+    check("%s: Estedad-first bold Persian font stack" % label,
+          "font-family:Estedad,Tahoma,Vazirmatn" in css)
+
 print()
 if fails:
     print("%d FAILED: %s" % (len(fails), ", ".join(fails)))
