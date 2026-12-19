@@ -4752,12 +4752,6 @@ body.solo footer{margin-top:22px}
 body::before{will-change:transform}
 /* The drifting backdrop, the sidebar's glow and the logo never stop; on a phone, or anything
    without a pointer, that is battery for nothing. They stay on a desktop. */
-/* Tlkhoon identity: a quiet emerald watermark behind the dashboard */
-.shell{position:relative;z-index:1}
-body::after{content:'T';position:fixed;z-index:0;pointer-events:none;user-select:none;
- inset-inline-end:2vw;bottom:-.22em;font:900 clamp(260px,48vw,680px)/1 'MD Latin',Vazirmatn,sans-serif;
- letter-spacing:-.12em;color:color-mix(in srgb,var(--accent) 3.2%,transparent);
- text-shadow:0 0 90px color-mix(in srgb,var(--accent) 4%,transparent)}
 @media (max-width:999px),(hover:none){body::before,.side::before,.brand .mark,.brand .name{animation:none}}
 @media (max-width:999px),(hover:none){body::after{font-size:82vw;inset-inline-end:-18vw;bottom:-.12em;opacity:.65}}
 button:disabled{opacity:.55;cursor:not-allowed}
@@ -4771,9 +4765,9 @@ details[open]>:not(summary){animation:md-fade .25s ease both}
    TLKHOON / ATLAS INTERFACE — complete visual language v2
    Lightweight CSS-only surfaces; no runtime or CDN dependency.
    ========================================================= */
-:root{font-family:Vazirmatn,"Noto Sans Arabic",Tahoma,sans-serif;font-synthesis:none;text-rendering:optimizeLegibility}
+:root{font-family:Estedad,Tahoma,Vazirmatn,system-ui,sans-serif;font-synthesis:none;text-rendering:optimizeLegibility}
 html{scroll-behavior:smooth}
-body{font-family:Vazirmatn,"Noto Sans Arabic",Tahoma,sans-serif;font-weight:560;letter-spacing:0;line-height:1.8;
+body{font-family:Estedad,Tahoma,Vazirmatn,system-ui,sans-serif;font-weight:560;letter-spacing:0;line-height:1.8;
  background-color:var(--bg);
  background-image:radial-gradient(ellipse at 82% 4%,color-mix(in srgb,var(--accent) 11%,transparent),transparent 34%),
  radial-gradient(ellipse at 8% 88%,color-mix(in srgb,var(--bad) 7%,transparent),transparent 30%),
@@ -4852,11 +4846,11 @@ h3.chart-h::after,h3.sec::after,h3::after{height:1px;background:linear-gradient(
 .stat:nth-child(4n+3)::before{content:'◉'}.stat:nth-child(4n+4)::before{content:'↗'}
 .stat:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 42%,var(--line));
  box-shadow:0 18px 38px -28px color-mix(in srgb,var(--accent) 50%,transparent)}
-.stat .n{font-family:Vazirmatn,system-ui,sans-serif;font-size:25px;font-weight:900;letter-spacing:-.035em}
+.stat .n{font-family:Estedad,Tahoma,Vazirmatn,system-ui,sans-serif;font-size:25px;font-weight:900;letter-spacing:-.035em}
 .stat .k,.stat small{font-weight:650;color:var(--muted)}
 /* Inputs: distinct focus ring, no browser-default pill shapes. */
 input,select,textarea{min-height:42px;padding:10px 13px;border:1px solid var(--line2);border-radius:12px;
- background:color-mix(in srgb,var(--bg) 82%,var(--card));color:var(--fg);font:650 13px/1.7 Vazirmatn,system-ui,sans-serif;
+ background:color-mix(in srgb,var(--bg) 82%,var(--card));color:var(--fg);font:650 13px/1.7 Estedad,Tahoma,Vazirmatn,system-ui,sans-serif;
  box-shadow:inset 0 1px 2px rgba(0,0,0,.08);transition:border-color .18s,background .18s,box-shadow .18s}
 input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line2))}
 input:focus,select:focus,textarea:focus{outline:0;border-color:var(--accent);
@@ -4871,7 +4865,7 @@ form.row,div.row{border:1px solid var(--line);border-radius:15px;background:colo
 button,a.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:39px;
  padding:9px 16px;border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);border-radius:12px;
  background:linear-gradient(130deg,var(--btn),color-mix(in srgb,var(--btn) 76%,var(--bad)));
- color:var(--on-btn);font:800 12.5px/1.5 Vazirmatn,system-ui,sans-serif;letter-spacing:0;
+ color:var(--on-btn);font:800 12.5px/1.5 Estedad,Tahoma,Vazirmatn,system-ui,sans-serif;letter-spacing:0;
  box-shadow:0 7px 18px -14px color-mix(in srgb,var(--accent) 85%,transparent);
  transition:transform .16s,filter .16s,box-shadow .16s,border-color .16s}
 button:hover,a.btn:hover{filter:brightness(1.08);transform:translateY(-1px);
