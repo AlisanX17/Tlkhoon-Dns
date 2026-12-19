@@ -76,7 +76,7 @@ PAYLOADS = [
     ("BOT_SERVICE", "examples/telegram-bot/master-dns-bot.service"),
     ("BOT_SELLER_SERVICE", "examples/telegram-bot/master-dns-bot@.service"),
     ("SMARTDNS_BOT_LOGS", "templates/smartdns-bot-logs"),
-    ("FONT_LICENSE", "common/fonts/OFL.txt"),
+    ("FONT_LICENSE", "common/fonts/Estedad-OFL.txt"),
     ("DOMAINS", "domains/domains.txt"),
     ("SERVICES", "domains/services.json"),
     ("GAMES", "domains/games.json"),
@@ -87,7 +87,7 @@ PAYLOADS = [
 
 # Binary payloads, carried as base64 and decoded by the installer.
 BINARY_PAYLOADS = [
-    ("FONT", "common/fonts/Vazirmatn[wght].woff2"),
+    ("FONT", "common/fonts/Estedad[wght].woff2"),
 ]
 
 
