@@ -2546,9 +2546,22 @@ EOF
     # ---- admin web panel -------------------------------------------------
     if [ -n "${PANEL_DOMAIN:-}" ]; then
         step "Admin web panel"
-        payload ADMIN > /usr/local/bin/smartdns-admin
-        chmod +x /usr/local/bin/smartdns-admin
+        # Build and validate the admin panel before replacing the live file.
+        # A malformed embedded payload must never take down a working panel.
+        local admin_tmp
+        admin_tmp="$(mktemp)"
+        payload ADMIN > "$admin_tmp"
+        if ! python3 -m py_compile "$admin_tmp" \
+            || ! grep -q '^ADMIN_CSP = ' "$admin_tmp" \
+            || ! grep -q '^def bar(used, total):' "$admin_tmp" \
+            || ! grep -q '^DEFAULT_PORTS = ' "$admin_tmp" \
+            || ! grep -q '^ATTEMPTS = ' "$admin_tmp"; then
+            rm -f "$admin_tmp"
+            die "admin panel payload failed validation; the installed panel was left untouched"
+        fi
         note_file /usr/local/bin/smartdns-admin
+        install -m 755 "$admin_tmp" /usr/local/bin/smartdns-admin
+        rm -f "$admin_tmp"
         install_payload ADMIN_SERVICE /etc/systemd/system/smartdns-admin.service || true
 
         payload SMARTDNS_ACCESS > /usr/local/bin/smartdns-access

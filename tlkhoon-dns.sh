@@ -2546,9 +2546,22 @@ EOF
     # ---- admin web panel -------------------------------------------------
     if [ -n "${PANEL_DOMAIN:-}" ]; then
         step "Admin web panel"
-        payload ADMIN > /usr/local/bin/smartdns-admin
-        chmod +x /usr/local/bin/smartdns-admin
+        # Build and validate the admin panel before replacing the live file.
+        # A malformed embedded payload must never take down a working panel.
+        local admin_tmp
+        admin_tmp="$(mktemp)"
+        payload ADMIN > "$admin_tmp"
+        if ! python3 -m py_compile "$admin_tmp" \
+            || ! grep -q '^ADMIN_CSP = ' "$admin_tmp" \
+            || ! grep -q '^def bar(used, total):' "$admin_tmp" \
+            || ! grep -q '^DEFAULT_PORTS = ' "$admin_tmp" \
+            || ! grep -q '^ATTEMPTS = ' "$admin_tmp"; then
+            rm -f "$admin_tmp"
+            die "admin panel payload failed validation; the installed panel was left untouched"
+        fi
         note_file /usr/local/bin/smartdns-admin
+        install -m 755 "$admin_tmp" /usr/local/bin/smartdns-admin
+        rm -f "$admin_tmp"
         install_payload ADMIN_SERVICE /etc/systemd/system/smartdns-admin.service || true
 
         payload SMARTDNS_ACCESS > /usr/local/bin/smartdns-access
@@ -22151,6 +22164,24 @@ exit 0
 ## The most of a body the panel reads and throws away to answer a POST it did not want.
 #DRAIN_LIMIT = 1024 * 1024
 #
+#ATTEMPTS = {}  # address -> [count, first_failure_time]
+#DEFAULT_PORTS = {"http": 80, "https": 443}
+#
+## Same-origin policy for the operator panel.
+#ADMIN_CSP = (
+#    "default-src 'none'; "
+#    "base-uri 'self'; "
+#    "object-src 'none'; "
+#    "frame-ancestors 'none'; "
+#    "form-action 'self'; "
+#    "script-src 'self' 'unsafe-inline'; "
+#    "style-src 'self' 'unsafe-inline'; "
+#    "img-src 'self' data:; "
+#    "font-src 'self' data:; "
+#    "connect-src 'self'"
+#)
+#
+#
 #
 #def systemctl(*args):
 #    """Nudge a unit, without letting a failure here become a traceback.
@@ -30392,6 +30423,15 @@ exit 0
 #                                   err, cfg["ADMIN_PATH"], footer_html())
 #
 #
+#def bar(used, total):
+#    if not total:
+#        return "<span class='muted'>-</span>"
+#    pct = min(100, int(100.0 * used / total))
+#    cls = "hot" if pct >= 90 else ("warn" if pct >= 75 else "")
+#    return ("%d%% <span class='muted'>(%s از %s)</span>"
+#            "<div class='bar'><i class='%s' style='width:%d%%'></i></div>"
+#            % (pct, human(used), human(total), cls, pct))
+#
 #def origin_key(origin):
 #    """(scheme, host, port) of an origin - an Origin header or a configured one -
 #    with the default port filled in; None for what is not a plain origin: "null",
@@ -35245,6 +35285,7 @@ exit 0
 #
 #if __name__ == "__main__":
 #    main()
+#
 #__END_ADMIN__
 
 #__BEGIN_ADMIN_SERVICE__
