@@ -26419,10 +26419,10 @@ exit 0
 ## somebody picks, the browser's own setting decides; the button in the corner
 ## overrides it, and the choice is kept in that browser.
 #DARK = """color-scheme:dark;
-# --bg:#07120f;--card:#0d1e18;--line:#18352a;--line2:#244638;--row:#11271f;
-# --track:#091a14;--fg:#e8f3ef;--head:#d5e9df;--muted:#91a79d;--dim:#a9beb4;
-# --faint:#71877c;--accent:#10b981;--accent2:#34d399;--btn:#059669;
-# --btn-hover:#10b981;--on-btn:#ffffff;--danger:#7a2c3a;--warn:#e3b341;
+# --bg:#050507;--card:#0c0d11;--line:#1a1c23;--line2:#272b36;--row:#12141a;
+# --track:#0a0b0e;--fg:#ececf1;--head:#dcdce6;--muted:#8a8f9e;--dim:#a0a5b3;
+# --faint:#6a6f7d;--accent:#5aa2ff;--accent2:#8ab8ff;--btn:#2563eb;
+# --btn-hover:#3b78f0;--on-btn:#ffffff;--danger:#7a2c3a;--warn:#e3b341;
 # --bad:#ff6b81;--good-bg:color-mix(in srgb,var(--accent) 14%,var(--card));
 # --err-bg:#1f0f13;--warn-bg:#1f1a0c;--warn-line:#5e4d25;
 # --c-blue:#3b82f6;--c-pink:#ec4899;--c-green:#22c55e;--c-red:#ef4444;--c-purple:#8b5cf6;--c-orange:#f97316;--sun:inline;--moon:none;
@@ -26430,9 +26430,9 @@ exit 0
 # --pop:0 18px 50px rgba(0,0,0,.65)"""
 #LIGHT = """color-scheme:light;
 # --bg:#f3f5f9;--card:#ffffff;--line:#e7eaf1;--line2:#d4d9e4;--row:#eff1f6;
-# --track:#e5f1eb;--fg:#14251e;--head:#1c3328;--muted:#65786e;--dim:#50665b;
-# --faint:#718278;--accent:#059669;--accent2:#10b981;--btn:#047857;
-# --btn-hover:#059669;--on-btn:#ffffff;--danger:#cf222e;--warn:#9a6700;
+# --track:#e9ecf3;--fg:#0f1523;--head:#1a2234;--muted:#5a6578;--dim:#4f5b70;
+# --faint:#68748a;--accent:#1d5fd6;--accent2:#2563eb;--btn:#1f5fe0;
+# --btn-hover:#1a50bf;--on-btn:#ffffff;--danger:#cf222e;--warn:#9a6700;
 # --bad:#cf222e;--good-bg:color-mix(in srgb,var(--accent) 12%,var(--card));
 # --err-bg:#ffebe9;--warn-bg:#fff8c5;--warn-line:#d4a72c;
 # --c-blue:#3b82f6;--c-pink:#ec4899;--c-green:#22c55e;--c-red:#ef4444;--c-purple:#8b5cf6;--c-orange:#f97316;--sun:none;--moon:inline;
@@ -26449,8 +26449,8 @@ exit 0
 #               "--accent:#c2410c;--accent2:#ea580c;--btn:#c2410c;--btn-hover:#9a3412"),
 #    "red": ("--accent:#ff6b6b;--accent2:#ff8e8e;--btn:#dc2626;--btn-hover:#ef4444",
 #            "--accent:#c62828;--accent2:#dc2626;--btn:#c62828;--btn-hover:#a61e1e"),
-#    "green": ("--accent:#34d399;--accent2:#6ee7b7;--btn:#059669;--btn-hover:#047857",
-#              "--accent:#047857;--accent2:#059669;--btn:#047857;--btn-hover:#065f46"),
+#    "green": ("--accent:#4ade80;--accent2:#86efac;--btn:#15803d;--btn-hover:#16a34a",
+#              "--accent:#15803d;--accent2:#16a34a;--btn:#15803d;--btn-hover:#166534"),
 #}
 #
 #
@@ -27096,7 +27096,7 @@ exit 0
 #
 #
 ## The mark: a rounded tile in the accent colours with an M cut through it.
-#LOGO_SVG = ("<svg viewBox='0 0 32 32' aria-hidden='true'><defs><linearGradient id='mg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='var(--accent)'/><stop offset='1' stop-color='var(--accent2)'/></linearGradient></defs><rect width='32' height='32' rx='10' fill='#0b1714'/><path d='M6 8h20v5h-8v13h-5V13H6z' fill='url(#mg)'/><circle cx='24' cy='24' r='2.4' fill='#a7f3d0'/><path d='M17 20l4 2' stroke='#a7f3d0' stroke-width='1.5' stroke-linecap='round'/></svg>")
+#LOGO_SVG = ("<svg viewBox='0 0 32 32' aria-hidden='true'><defs><linearGradient id='mg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='var(--accent)'/><stop offset='1' stop-color='var(--accent2)'/></linearGradient></defs><rect width='32' height='32' rx='10' fill='url(#mg)'/><path d='M8 23V9.5l8 8 8-8V23' fill='none' stroke='#fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>")
 #
 #
 ## The panel's small behaviours, in one script: click an address, link or key to
@@ -27140,12 +27140,12 @@ exit 0
 #
 #def brand_html():
 #    return ("<div class='brand'><span class='mark'>%s</span>"
-#            "<span class='name'>Tlkhoon-Dns</span></div>" % LOGO_SVG)
+#            "<span class='name'>master dns</span></div>" % LOGO_SVG)
 #
 #
 #def footer_html():
 #    v = app_version()
-#    return "<footer>Tlkhoon-Dns%s</footer>" % (" v" + html.escape(v) if v else "")
+#    return "<footer>master dns%s</footer>" % (" v" + html.escape(v) if v else "")
 #
 #
 #def font_face(prefix):
@@ -30193,7 +30193,7 @@ exit 0
 #        body, banner = one_server_words(body), one_server_words(banner)
 #    return ("""<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
 #<meta name="viewport" content="width=device-width,initial-scale=1">
-#<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%230b1714'/%3E%3Cpath d='M14 17h36v9H36v27h-9V26H14z' fill='%2310b981'/%3E%3Ccircle cx='47' cy='47' r='4' fill='%23a7f3d0'/%3E%3C/svg%3E">
+#<link rel="icon" href="data:,">
 #<title>%s</title>%s<style>%s</style></head>
 #<body><div class="shell"><aside class="side">%s<nav>%s<a class='out' href='/%s/logout'>خروج</a></nav></aside>
 #<main class="wrap"><div class="topbar"><h1>%s</h1><div class="tools">%s</div></div>
@@ -30211,7 +30211,7 @@ exit 0
 #    # which after a bookmark to a page that has moved is not the panel.
 #    return """<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
 #<meta name="viewport" content="width=device-width,initial-scale=1">
-#<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%230b1714'/%3E%3Cpath d='M14 17h36v9H36v27h-9V26H14z' fill='%2310b981'/%3E%3Ccircle cx='47' cy='47' r='4' fill='%23a7f3d0'/%3E%3C/svg%3E">
+#<link rel="icon" href="data:,">
 #<title>ورود</title>%s<style>%s</style></head><body class="solo">%s<div class="wrap">%s
 #<div class="login">
 #<div class="card"><h2>ورود به مرکز مدیریت</h2>
