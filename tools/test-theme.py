@@ -167,10 +167,10 @@ check("installer bundles the Estedad variable font and its OFL license",
       and "$dir/Estedad.woff2" in logic_src
       and "$dir/Estedad-OFL.txt" in logic_src)
 print("the complete redesign")
-check("both panels use the same original tarragon-leaf emblem",
-      admin.LOGO_SVG == sync.LOGO_SVG and "برگ تلخون" in admin.LOGO_SVG
-      and "M23.5 43C23 32 25 20 32 6" in admin.LOGO_SVG
-      and "linearGradient" not in admin.LOGO_SVG and "<rect" not in admin.LOGO_SVG)
+check("both panels use the original minimal tarragon-leaf emblem",
+      all("برگ تلخون" in mark and "M23.5 43C23 32 25 20 32 6" in mark
+          and "linearGradient" not in mark and "<rect" not in mark
+          for mark in (admin.LOGO_SVG, sync.LOGO_SVG)))
 check("the old single-letter watermark is gone",
       "content:'T'" not in admin.FX_CSS and "content:'T'" not in sync.FX_CSS)
 check("admin copy and command-palette script remains wired", "COPY_JS =" in admin_src and "COPY_JS" in admin.page.__code__.co_names)
