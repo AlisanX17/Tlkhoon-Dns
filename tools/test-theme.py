@@ -82,10 +82,10 @@ for name, pal in (("dark", dark), ("light", light)):
     for a, b in PAIRS:
         c = contrast(pal[a], pal[b])
         check("%s: %s on %s is readable (%.1f)" % (name, a, b, c), c >= 4.5)
-check("blue is the default accent in both themes",
-      dark["accent"] == "#5aa2ff" and light["accent"] == "#1d5fd6")
+check("emerald is the default accent in both themes",
+      dark["accent"] == "#10b981" and light["accent"] == "#047857")
 check("the same accents on both panels", admin.ACCENTS == sync.ACCENTS)
-check("pink, green, red, purple and orange are offered besides blue",
+check("blue, pink, green, red, purple and orange are offered",
       sorted(admin.ACCENTS) == ["green", "orange", "pink", "purple", "red"])
 for acc, pair in admin.ACCENTS.items():
     for theme, base, over in (("dark", dark, pair[0]), ("light", light, pair[1])):
