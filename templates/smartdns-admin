@@ -78,6 +78,24 @@ MAX_UPLOAD = 64 * 1024 * 1024
 # The most of a body the panel reads and throws away to answer a POST it did not want.
 DRAIN_LIMIT = 1024 * 1024
 
+ATTEMPTS = {}  # address -> [count, first_failure_time]
+DEFAULT_PORTS = {"http": 80, "https": 443}
+
+# Same-origin policy for the operator panel.
+ADMIN_CSP = (
+    "default-src 'none'; "
+    "base-uri 'self'; "
+    "object-src 'none'; "
+    "frame-ancestors 'none'; "
+    "form-action 'self'; "
+    "script-src 'self' 'unsafe-inline'; "
+    "style-src 'self' 'unsafe-inline'; "
+    "img-src 'self' data:; "
+    "font-src 'self' data:; "
+    "connect-src 'self'"
+)
+
+
 
 def systemctl(*args):
     """Nudge a unit, without letting a failure here become a traceback.
@@ -8318,6 +8336,15 @@ spellcheck="false" autofocus style="width:100%%"></div>
                                    THEME_BUTTON, brand_html(),
                                    err, cfg["ADMIN_PATH"], footer_html())
 
+
+def bar(used, total):
+    if not total:
+        return "<span class='muted'>-</span>"
+    pct = min(100, int(100.0 * used / total))
+    cls = "hot" if pct >= 90 else ("warn" if pct >= 75 else "")
+    return ("%d%% <span class='muted'>(%s از %s)</span>"
+            "<div class='bar'><i class='%s' style='width:%d%%'></i></div>"
+            % (pct, human(used), human(total), cls, pct))
 
 def origin_key(origin):
     """(scheme, host, port) of an origin - an Origin header or a configured one -
