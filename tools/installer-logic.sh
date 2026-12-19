@@ -307,15 +307,15 @@ install_font() {
     mkdir -p "$dir"
     tmp="$(mktemp)"
     if payload FONT | base64 -d > "$tmp" 2>/dev/null && [ -s "$tmp" ]; then
-        note_file "$dir/Vazirmatn.woff2"
-        mv "$tmp" "$dir/Vazirmatn.woff2"; chmod 644 "$dir/Vazirmatn.woff2"
+        note_file "$dir/Estedad.woff2"
+        mv "$tmp" "$dir/Estedad.woff2"; chmod 644 "$dir/Estedad.woff2"
     else
         rm -f "$tmp"
         warn "the panel font could not be unpacked - the pages use the system font"
     fi
-    note_file "$dir/Vazirmatn-OFL.txt"
-    payload FONT_LICENSE > "$dir/Vazirmatn-OFL.txt"
-    chmod 644 "$dir/Vazirmatn-OFL.txt"
+    note_file "$dir/Estedad-OFL.txt"
+    payload FONT_LICENSE > "$dir/Estedad-OFL.txt"
+    chmod 644 "$dir/Estedad-OFL.txt"
     # The pages' and the bot's English, for whoever presses EN.
     note_file "$dir/i18n-en.json"
     payload I18N_EN > "$dir/i18n-en.json"
