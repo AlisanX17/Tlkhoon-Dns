@@ -3994,14 +3994,14 @@ THEME_BUTTON = (
     "'; path=/; max-age=31536000; samesite=lax';location.reload()\">"
     "<span class='fa-only'>EN</span><span class='en-only'>فا</span></button>")
 
-# Vazirmatn, served by this panel: every font host worth using is blocked or
+# Estedad, served by this panel: every font host worth using is blocked or
 # slow from Iran. swap: the page is readable in the system font at once, on a
 # slow line, and changes over when the font arrives. The version goes in the
 # address, so a browser's kept copy is never stale.
-FONT_FILE = "/usr/local/share/smart-dns/Vazirmatn.woff2"
-FONT_VERSION = "33.0.3"
-FONT_FACE = ("@font-face{font-family:Vazirmatn;font-weight:100 900;"
-             "font-display:swap;src:url('/vazirmatn.woff2?v=%s') format('woff2')}\n"
+FONT_FILE = "/usr/local/share/smart-dns/Estedad.woff2"
+FONT_VERSION = "estedad-8.5"
+FONT_FACE = ("@font-face{font-family:Estedad;font-weight:100 900;"
+             "font-display:swap;src:url('/estedad.woff2?v=%s') format('woff2')}\n"
              % FONT_VERSION)
 _FONT = []
 
@@ -4023,7 +4023,7 @@ FX_CSS = LATIN_FACE + """
 *{scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:var(--line2);border-radius:8px}
-body{font-family:'MD Latin',Vazirmatn,system-ui,-apple-system,'Segoe UI',sans-serif;
+body{font-family:'MD Latin',Estedad,system-ui,-apple-system,'Segoe UI',sans-serif;
  font-feature-settings:'kern','liga';-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 input,select,textarea,button{font-family:inherit}
 @keyframes md-rise{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
@@ -4354,7 +4354,7 @@ footer{font-weight:650;letter-spacing:.02em}
 USER_CSS = THEME_CSS + FONT_FACE + """
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);
- font:15px/1.9 Vazirmatn,system-ui,'Segoe UI',Tahoma,sans-serif;position:relative;
+ font:15px/1.9 Estedad,system-ui,'Segoe UI',Tahoma,sans-serif;position:relative;
  display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;
  padding:26px;max-width:440px;width:100%}
@@ -6429,7 +6429,7 @@ class UserPanel(http.server.BaseHTTPRequestHandler):
         another server's, at the same address - all but DoH's setup page,
         which belongs to this server's own name, and the font it uses."""
         to = PANEL_TO["url"]
-        if not to or path == "/vazirmatn.woff2" or path.startswith("/doh-setup/"):
+        if not to or path == "/estedad.woff2" or path.startswith("/doh-setup/"):
             return False
         # A form's body is read off the wire first: a connection closed with
         # it still unread is reset, and the browser loses this answer too.
@@ -6455,7 +6455,7 @@ class UserPanel(http.server.BaseHTTPRequestHandler):
         if self.sent_elsewhere(path):
             return
 
-        if path == "/vazirmatn.woff2":
+        if path == "/estedad.woff2":
             return self.send_font()
 
         if path in ("/signup", "/login"):
