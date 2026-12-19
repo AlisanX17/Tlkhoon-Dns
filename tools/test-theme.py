@@ -172,6 +172,7 @@ check("both panels use the same custom geometric emblem",
       and "M5.5 7h21" not in admin.LOGO_SVG)
 check("the old single-letter watermark is gone",
       "content:'T'" not in admin.FX_CSS and "content:'T'" not in sync.FX_CSS)
+check("admin copy and command-palette script remains wired", "COPY_JS =" in admin_src and "COPY_JS" in admin.page.__code__.co_names)
 check("the full new interface layer is shared by both panels",
       "TLKHOON / ATLAS INTERFACE" in admin.FX_CSS
       and "TLKHOON / ATLAS INTERFACE" in sync.FX_CSS)
