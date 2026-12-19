@@ -192,6 +192,16 @@ check("the sidebar uses aligned custom SVG icons and grouped navigation",
       and "class='nav-label'" in admin_src)
 check("the leaf favicon is present on all page types",
       all("seagreen" in out for _, out in pages))
+check("admin and login templates retain complete document structure",
+      all("<head>" in out and "</head>" in out and "<body" in out and "</html>" in out
+          for _, out in pages[:2])
+      and '<aside class="side">' in pages[0][1] and '<main class="wrap">' in pages[0][1])
+check("customer template retains its header, main content and closing document",
+      '<header class="top">' in pages[2][1] and '<main class="stage">' in pages[2][1]
+      and "</head>" in pages[2][1] and "</html>" in pages[2][1])
+check("customer landing page uses the leaf mark and keeps its actions",
+      "برگ تلخون" in sync.LOGO_SVG and sync.landing().count("<svg") == 1
+      and "href='/login'" in sync.landing() and "href='/signup'" in sync.landing())
 for label, css in (("admin", admin.CSS), ("customer", sync.USER_CSS)):
     check("%s: redesigned navigation and action hierarchy" % label,
           ".side nav a.on" in css and "button.del" in css and "button.ghost" in css)
