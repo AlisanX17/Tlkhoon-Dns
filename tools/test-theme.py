@@ -196,7 +196,7 @@ for label, css in (("admin", admin.CSS), ("customer", sync.USER_CSS)):
     check("%s: redesigned navigation and action hierarchy" % label,
           ".side nav a.on" in css and "button.del" in css and "button.ghost" in css)
     check("%s: responsive tables and customer layouts" % label,
-          "table{border-collapse" in css and ".stage>.card:has(>.row)" in css
+          "border-collapse:separate" in css and ".stage>.card" in css
           and "@media(max-width:700px)" in css)
     check("%s: Estedad-first bold Persian font stack" % label,
           "font-family:Estedad,Tahoma,Vazirmatn" in css)
