@@ -211,6 +211,19 @@ for label, css in (("admin", admin.CSS), ("customer", sync.USER_CSS)):
     check("%s: Estedad-first bold Persian font stack" % label,
           "font-family:Estedad,Tahoma,Vazirmatn" in css)
 
+print("the accent picker is visible and usable")
+swatches = ("blue", "pink", "green", "red", "purple", "orange")
+for panel, source in (("admin", admin_src), ("customer", sync_src)):
+    for name in swatches:
+        check("%s: %s swatch has a visible fill" % (panel, name),
+              ".accents button.dot.%s{--swatch:var(--c-%s)}" % (name, name)
+              in source)
+    check("%s: swatches have a usable touch target" % panel,
+          ".accents button.dot{position:relative;display:grid;place-items:center;flex:none;width:28px;height:28px;min-width:28px;"
+          in source)
+    check("%s: selected swatch has a visible outline" % panel,
+          "border-color:color-mix(in srgb,var(--accent) 38%,var(--line))" in source)
+
 print()
 if fails:
     print("%d FAILED: %s" % (len(fails), ", ".join(fails)))

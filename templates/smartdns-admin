@@ -4600,14 +4600,35 @@ html[dir=ltr] .side nav a:hover{transform:translateX(2px)}
 .tools button.theme{position:static;width:34px;height:34px;margin:0;padding:0;border-radius:10px;
  border:1px solid var(--line2);background:var(--card);color:var(--fg)}
 .tools button.theme:hover{background:var(--row);border-color:var(--accent)}
-.accents{position:static;display:flex;align-items:center;gap:7px;height:auto}
-.accents button.dot{width:13px;height:13px;min-width:13px;margin:0;padding:0;border:2px solid var(--card);
- border-radius:50%;box-shadow:0 0 0 1px var(--line2)}
-.accents button.dot:hover{transform:scale(1.12)}
+.accents{position:static;display:flex;align-items:center;gap:4px;height:auto;flex:none}
+.accents button.dot{position:relative;display:grid;place-items:center;flex:none;width:28px;height:28px;min-width:28px;
+ margin:0;padding:0;border:1px solid transparent;border-radius:9px;background:transparent;box-shadow:none;cursor:pointer}
+.accents button.dot::before{content:"";display:block;width:12px;height:12px;border-radius:50%;
+ background:var(--swatch);box-shadow:0 0 0 1px color-mix(in srgb,var(--swatch) 35%,var(--line2));
+ transition:transform .16s ease}
+.accents button.dot.blue{--swatch:var(--c-blue)}
+.accents button.dot.pink{--swatch:var(--c-pink)}
+.accents button.dot.green{--swatch:var(--c-green)}
+.accents button.dot.red{--swatch:var(--c-red)}
+.accents button.dot.purple{--swatch:var(--c-purple)}
+.accents button.dot.orange{--swatch:var(--c-orange)}
+.accents button.dot:hover{transform:translateY(-1px);background:var(--row)}
 :root:not([data-accent]) .dot.green,:root[data-accent=green] .dot.green,:root[data-accent=red] .dot.red,
 :root[data-accent=pink] .dot.pink,:root[data-accent=purple] .dot.purple,
 :root[data-accent=orange] .dot.orange,:root[data-accent=blue] .dot.blue{
- box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--accent)}
+ background:color-mix(in srgb,var(--accent) 10%,var(--card));
+ border-color:color-mix(in srgb,var(--accent) 38%,var(--line));
+ box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 22%,transparent)}
+.tools{gap:6px;white-space:nowrap}
+.tools button.theme{flex:none;width:36px;height:36px;border-radius:10px}
+.tools button.theme:focus-visible,.accents button.dot:focus-visible{
+ outline:2px solid var(--accent);outline-offset:2px}
+.tools button.theme.lang{min-width:40px;padding:0 8px}
+@media(max-width:700px){
+ .tools{gap:4px;max-width:100%;flex-wrap:wrap}
+ .accents{gap:2px}
+ .accents button.dot{width:26px;height:26px;min-width:26px}
+}
 .card{position:relative;margin:0 0 16px;padding:22px;border:1px solid var(--line);
  border-radius:17px;background:color-mix(in srgb,var(--card) 96%,transparent);
  box-shadow:0 10px 30px -27px rgba(0,0,0,.62);overflow-x:auto;
