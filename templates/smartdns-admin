@@ -2275,7 +2275,7 @@ tunnelPick(document.currentScript.previousElementSibling);
 
 
 def exit_tunnel_toml(ip, spec, secret, where):
-    out = ["# written by the master dns admin panel - its relays card changes it\n"]
+    out = ["# written by the Tlkhoon-Dns admin panel - its relays card changes it\n"]
     token = tunnel_token(secret, spec, ip, exit_address())
     if spec["direction"] == "l3":
         theirs, mine, iface = l3_block(ip)
@@ -2349,7 +2349,7 @@ def apply_exit_tunnel(ip):
     if spec["direction"] != "reverse":
         # This end listens: its port answers that relay and nobody else.
         port = spec["port"]
-        rules = ("# written by the master dns admin panel: the tunnel's port answers %s only\n"
+        rules = ("# written by the Tlkhoon-Dns admin panel: the tunnel's port answers %s only\n"
                  "table inet %s\ndelete table inet %s\ntable inet %s {\n    chain input {\n"
                  "        type filter hook input priority -5 ; policy accept ;\n"
                  "        tcp dport %d ip saddr != %s drop\n"
@@ -2413,7 +2413,7 @@ def apply_main_tunnel(ip):
         os.replace(path + ".tmp", path)
     if spec["direction"] != "reverse":
         port = spec["port"]
-        rules = ("# written by master dns: the tunnel's port answers %s only\n"
+        rules = ("# written by Tlkhoon-Dns: the tunnel's port answers %s only\n"
                  "table inet smartdns_tunnel\ndelete table inet smartdns_tunnel\n"
                  "table inet smartdns_tunnel {\n    chain input {\n"
                  "        type filter hook input priority -5 ; policy accept ;\n"
