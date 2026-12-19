@@ -4757,8 +4757,8 @@ body::after{content:'T';position:fixed;z-index:0;pointer-events:none;user-select
  inset-inline-end:2vw;bottom:-.22em;font:900 clamp(260px,48vw,680px)/1 'MD Latin',Vazirmatn,sans-serif;
  letter-spacing:-.12em;color:color-mix(in srgb,var(--accent) 3.2%,transparent);
  text-shadow:0 0 90px color-mix(in srgb,var(--accent) 4%,transparent)}
-@media (max-width:999px),(hover:none){body::before,.side::before,.brand .mark,.brand .name{animation:none}
- body::after{font-size:82vw;inset-inline-end:-18vw;bottom:-.12em;opacity:.65}}
+@media (max-width:999px),(hover:none){body::before,.side::before,.brand .mark,.brand .name{animation:none}}
+@media (max-width:999px),(hover:none){body::after{font-size:82vw;inset-inline-end:-18vw;bottom:-.12em;opacity:.65}}
 button:disabled{opacity:.55;cursor:not-allowed}
 button:not(.ghost):not(.del):not(.theme):not(.dot):not(:disabled):hover{
  box-shadow:0 10px 22px -12px color-mix(in srgb,var(--accent) 75%,transparent)}
