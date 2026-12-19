@@ -10662,7 +10662,7 @@ class Admin(http.server.BaseHTTPRequestHandler):
                        "کم آمدن حافظه، پر شدن جدول اتصال‌ها", kernel, pre))
 
         out.append("<div id='bot'></div><div class='card'><h2>ربات تلگرام "
-                   "<span class='muted'>(master-dns-bot)</span></h2>")
+                   "<span class='muted'>(Tlkhoon-Dns Bot)</span></h2>")
         if read_env(BOT_ENV).get("BOT_TOKEN"):
             out.append(pre(bot_journal(60).strip() or "(چیزی نیست)"))
             out.append("<p class='muted'><a href='/%s/bot?log=1'>۲۰۰ خط آخر</a> · توکن "
