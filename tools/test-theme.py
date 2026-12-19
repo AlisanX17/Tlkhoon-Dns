@@ -167,20 +167,46 @@ check("installer bundles the Estedad variable font and its OFL license",
       and "$dir/Estedad.woff2" in logic_src
       and "$dir/Estedad-OFL.txt" in logic_src)
 print("the complete redesign")
-check("both panels use the same custom geometric emblem",
-      admin.LOGO_SVG == sync.LOGO_SVG and "Tlkhoon emblem" in admin.LOGO_SVG
-      and "M5.5 7h21" not in admin.LOGO_SVG)
+check("both panels use the same original tarragon-leaf emblem",
+      admin.LOGO_SVG == sync.LOGO_SVG and "برگ تلخون" in admin.LOGO_SVG
+      and "M23.5 43C23 32 25 20 32 6" in admin.LOGO_SVG
+      and "linearGradient" not in admin.LOGO_SVG and "<rect" not in admin.LOGO_SVG)
 check("the old single-letter watermark is gone",
       "content:'T'" not in admin.FX_CSS and "content:'T'" not in sync.FX_CSS)
 check("admin copy and command-palette script remains wired", "COPY_JS =" in admin_src and "COPY_JS" in admin.page.__code__.co_names)
-check("the full new interface layer is shared by both panels",
-      "TLKHOON / ATLAS INTERFACE" in admin.FX_CSS
-      and "TLKHOON / ATLAS INTERFACE" in sync.FX_CSS)
+check("the same botanical lightweight interface is shared by both panels",
+      "TLKHOON — botanical interface" in admin.FX_CSS
+      and "TLKHOON — botanical interface" in sync.FX_CSS)
+check("the heavy blur and continuously moving background were removed",
+      "backdrop-filter" not in admin.FX_CSS and "backdrop-filter" not in sync.FX_CSS
+      and "md-drift" not in admin.FX_CSS and "md-drift" not in sync.FX_CSS)
+check("page navigation has a progressive view transition",
+      "@view-transition{navigation:auto}" in admin.FX_CSS
+      and "::view-transition-new(root)" in sync.FX_CSS)
+check("buttons use glass-like translucent surfaces and fields have a clear focus state",
+      "color-mix(in srgb,var(--card) 78%,transparent)" in admin.FX_CSS
+      and "input:focus,select:focus,textarea:focus" in admin.FX_CSS
+      and "input:focus,select:focus,textarea:focus" in sync.FX_CSS)
+check("the sidebar uses aligned custom SVG icons and grouped navigation",
+      "nav_icons = {" in admin_src and "class='nav-ico'" in admin_src
+      and "class='nav-label'" in admin_src)
+check("the leaf favicon is present on all page types",
+      all("seagreen" in out for _, out in pages))
+check("admin and login templates retain complete document structure",
+      all("<head>" in out and "</head>" in out and "<body" in out and "</html>" in out
+          for _, out in pages[:2])
+      and '<aside class="side">' in pages[0][1] and '<main class="wrap">' in pages[0][1])
+check("customer template retains its header, main content and closing document",
+      '<header class="top">' in pages[2][1] and '<main class="stage">' in pages[2][1]
+      and "</head>" in pages[2][1] and "</html>" in pages[2][1])
+check("customer landing page uses the leaf mark and keeps its actions",
+      "برگ تلخون" in sync.LOGO_SVG and sync.landing().count("<svg") == 1
+      and "href='/login'" in sync.landing() and "href='/signup'" in sync.landing())
 for label, css in (("admin", admin.CSS), ("customer", sync.USER_CSS)):
     check("%s: redesigned navigation and action hierarchy" % label,
           ".side nav a.on" in css and "button.del" in css and "button.ghost" in css)
     check("%s: responsive tables and customer layouts" % label,
-          "table{border-collapse" in css and ".stage>.card:has(>.row)" in css
+          "border-collapse:separate" in css and ".stage>.card" in css
           and "@media(max-width:700px)" in css)
     check("%s: Estedad-first bold Persian font stack" % label,
           "font-family:Estedad,Tahoma,Vazirmatn" in css)
