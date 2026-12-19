@@ -9,6 +9,7 @@ on:
       - "tools/installer-logic.sh"
       - "common/**"
       - "templates/**"
+      - "tools/test-theme.py"
       - "domains/**"
       - "examples/telegram-bot/**"
       - ".github/workflows/build-installer.yml"
