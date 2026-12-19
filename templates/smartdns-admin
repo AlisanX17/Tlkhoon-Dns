@@ -5360,6 +5360,45 @@ def app_version():
 LOGO_SVG = ("<svg viewBox='0 0 64 64' role='img' aria-label='Tlkhoon emblem'><defs><linearGradient id='tlk-g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='var(--accent)'/><stop offset='.58' stop-color='var(--accent2)'/><stop offset='1' stop-color='var(--bad)'/></linearGradient><linearGradient id='tlk-bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='var(--card)'/><stop offset='1' stop-color='var(--bg)'/></linearGradient></defs><rect x='2' y='2' width='60' height='60' rx='19' fill='url(#tlk-bg)' stroke='var(--line2)'/><path d='M32 8 51 19v26L32 56 13 45V19z' fill='none' stroke='url(#tlk-g)' stroke-width='2.8' stroke-linejoin='round'/><path d='M32 15v12m0 10v12M15 32h12m10 0h12' stroke='var(--accent2)' stroke-width='2.6' stroke-linecap='round'/><path d='m32 24 8 8-8 8-8-8z' fill='url(#tlk-g)'/><circle cx='32' cy='8' r='3' fill='var(--accent2)'/><circle cx='51' cy='19' r='3' fill='var(--bad)'/><circle cx='13' cy='45' r='3' fill='var(--accent)'/></svg>")
 
 
+# The panel's small behaviours, in one script: click an address, link or key to
+# copy it (with a toast); Ctrl/Cmd+K or "/" opens a palette that jumps to any page;
+# a form can be sent once - the button waits instead of letting it go twice.
+COPY_JS = ("<script>(function(){var t;function toast(m){var d=document.getElementById('md-toast');"
+           "if(!d){d=document.createElement('div');d.id='md-toast';d.className='toast';"
+           "document.body.appendChild(d)}d.textContent=m;d.classList.add('on');clearTimeout(t);"
+           "t=setTimeout(function(){d.classList.remove('on')},1600)}"
+           "document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('code');"
+           "if(!c||c.closest('pre')||!navigator.clipboard)return;var s=window.getSelection();"
+           "if(s&&String(s).length)return;navigator.clipboard.writeText(c.textContent.trim())"
+           ".then(function(){toast('کپی شد')},function(){})});"
+           "document.querySelectorAll('code').forEach(function(c){if(!c.closest('pre'))"
+           "c.title='برای کپی کلیک کنید'});"
+           "document.addEventListener('submit',function(e){if(e.defaultPrevented)return;var f=e.target;"
+           "if(f.dataset.sent){e.preventDefault();return}f.dataset.sent='1';"
+           "var b=f.querySelector('button:not([type=button])');if(b)b.classList.add('busy');"
+           "setTimeout(function(){delete f.dataset.sent;if(b)b.classList.remove('busy')},8000)});"
+           "var links=[].slice.call(document.querySelectorAll('.side nav a'));"
+           "function palette(){if(document.getElementById('md-pal'))return;var o=document.createElement('div');"
+           "o.id='md-pal';o.innerHTML='<div class=box><input autocomplete=off><div class=list></div></div>';"
+           "document.body.appendChild(o);"
+           "var i=o.querySelector('input'),l=o.querySelector('.list'),k=0,v=[];i.placeholder='برو به…';"
+           "function draw(){var q=i.value.trim().toLowerCase();v=links.filter(function(a){"
+           "return a.textContent.toLowerCase().indexOf(q)>-1});k=Math.min(k,Math.max(0,v.length-1));"
+           "l.innerHTML='';v.forEach(function(a,n){var r=document.createElement('a');r.href=a.href;"
+           "r.textContent=a.textContent;if(n==k)r.className='on';l.appendChild(r)})}"
+           "function close(){o.remove()}"
+           "o.addEventListener('click',function(e){if(e.target==o)close()});"
+           "i.addEventListener('input',function(){k=0;draw()});"
+           "i.addEventListener('keydown',function(e){if(e.key=='Escape')close();"
+           "else if(e.key=='ArrowDown'){k=Math.min(k+1,v.length-1);draw();e.preventDefault()}"
+           "else if(e.key=='ArrowUp'){k=Math.max(k-1,0);draw();e.preventDefault()}"
+           "else if(e.key=='Enter'&&v[k]){location=v[k].href}});draw();i.focus()}"
+           "document.addEventListener('keydown',function(e){var tg=(e.target.tagName||'').toLowerCase();"
+           "var typing=tg=='input'||tg=='textarea'||tg=='select';"
+           "if((e.key=='k'||e.key=='K')&&(e.ctrlKey||e.metaKey)||(!typing&&e.key=='/'&&!e.ctrlKey&&!e.metaKey)){"
+           "e.preventDefault();palette()}})})()</script>")
+
+
 def brand_html():
     return ("<div class='brand'><span class='mark'>%s</span>"
             "<span class='name'>Tlkhoon-Dns</span></div>" % LOGO_SVG)
