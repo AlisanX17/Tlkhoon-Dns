@@ -8202,10 +8202,8 @@ def page(title, body, cfg, active="", msg=None, msg_kind="good"):
     nav_icons = {"":"M3 10.5 12 3l9 7.5V21H3z M9 21v-7h6v7","users":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M20 8v6 M17 11h6","receipts":"M6 2h9l5 5v15H6z M14 2v6h6 M9 13h8 M9 17h8","tickets":"M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.8-3.4A8.5 8.5 0 1 1 21 11.5Z M8 11h.01 M12 11h.01 M16 11h.01","plans":"M12 3 3 8l9 5 9-5-9-5Z M3 12l9 5 9-5 M3 16l9 5 9-5","pay":"M3 6h18v13H3z M3 10h18 M7 15h4","templates":"M8 8h12v13H8z M4 16V3h12","domains":"M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z M2 12h20 M12 2a15 15 0 0 1 0 20 M12 2a15 15 0 0 0 0 20","bot":"M12 8V4 M9 4h6 M5 9h14v11H5z M9 13h.01 M15 13h.01 M9 17h6","api":"m8 8-4 4 4 4 M16 8l4 4-4 4 M14 5l-4 14","nodes":"M12 3v6 M5 21v-6h14v6 M12 9l-7 6m7-6 7 6 M12 9v6","wireguard":"M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z M9 12l2 2 4-4","settings":"M4 21v-7 M4 10V3 M12 21v-9 M12 8V3 M20 21v-5 M20 12V3 M1 14h6 M9 8h6 M17 16h6","logs":"M4 5h16 M4 12h16 M4 19h16 M2 5h.01 M2 12h.01 M2 19h.01","diagnose":"M3 12h4l3-8 4 16 3-8h4","admins":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M17 8l2 2 4-4","me":"M20 21v-2a8 8 0 0 0-16 0v2 M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8"}
     current_group = None
     for path, label in nav_items:
-        # A single machine has no relays of its own to manage.
         if path in ("nodes", "wireguard") and one_server():
             continue
-        # Only what this admin may use; the owner has no "my account".
         if not page_allowed(path) or (path == "me" and is_owner()):
             continue
         group_key = group_for.get(path, path)
@@ -8228,15 +8226,15 @@ def page(title, body, cfg, active="", msg=None, msg_kind="good"):
         body, banner = one_server_words(body), one_server_words(banner)
     return ("""<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel='icon' type='image/svg+xml' href='data:image/svg+xml,%%3Csvg xmlns=%%22http://www.w3.org/2000/svg%%22 viewBox=%%220 0 48 48%%22%%3E%%3Cg fill=%%22none%%22 stroke=%%22seagreen%%22 stroke-width=%%222.1%%22 stroke-linecap=%%22round%%22 stroke-linejoin=%%22round%%22%%3E%%3Cpath d=%%22M23.5 43C23 32 25 20 32 6%%22/%%3E%%3Cpath d=%%22M26.5 27C17.5 29 10 24.5 8 17c8.5-2 16 1.5 18.5 10Z%%22/%%3E%%3Cpath d=%%22M29 20C27.5 12.5 32 6.5 40 4c1 8-3 14-11 16Z%%22/%%3E%%3Cpath d=%%22M22.5 36C14 39 7.5 35.5 5 29c8-2.5 14.5 0.5 17.5 7Z%%22/%%3E%%3Cpath d=%%22M27 29c2-7 8-10.5 15-9-1 7.5-6.5 11-15 9Z%%22/%%3E%%3C/g%%3E%%3C/svg%%3E'/>خروج</a></nav></aside>
+<link rel='icon' type='image/svg+xml' href='data:image/svg+xml,%%3Csvg xmlns=%%22http://www.w3.org/2000/svg%%22 viewBox=%%220 0 48 48%%22%%3E%%3Cg fill=%%22none%%22 stroke=%%22seagreen%%22 stroke-width=%%222.1%%22 stroke-linecap=%%22round%%22 stroke-linejoin=%%22round%%22%%3E%%3Cpath d=%%22M23.5 43C23 32 25 20 32 6%%22/%%3E%%3Cpath d=%%22M26.5 27C17.5 29 10 24.5 8 17c8.5-2 16 1.5 18.5 10Z%%22/%%3E%%3Cpath d=%%22M29 20C27.5 12.5 32 6.5 40 4c1 8-3 14-11 16Z%%22/%%3E%%3Cpath d=%%22M22.5 36C14 39 7.5 35.5 5 29c8-2.5 14.5 0.5 17.5 7Z%%22/%%3E%%3Cpath d=%%22M27 29c2-7 8-10.5 15-9-1 7.5-6.5 11-15 9Z%%22/%%3E%%3C/g%%3E%%3C/svg%%3E'/>
+<title>%s · Tlkhoon-Dns</title>%s<style>%s</style></head>
+<body><div class="shell"><aside class="side">%s<nav>%s<a class='out' href='/%s/logout'><svg class='nav-ico' viewBox='0 0 24 24' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M10 17l5-5-5-5 M15 12H3 M21 3v18'/></svg><span>خروج</span></a></nav></aside>
 <main class="wrap"><div class="topbar"><h1>%s</h1><div class="tools">%s</div></div>
 %s%s%s</main></div>%s</body></html>""" % (html.escape(title), THEME_HEAD,
                                  font_face("/" + cfg["ADMIN_PATH"]) + CSS,
                                  brand_html(), nav, cfg["ADMIN_PATH"],
                                  html.escape(title), THEME_BUTTON,
                                  banner, body, footer_html(), COPY_JS))
-
-
 def login_page(cfg, error=None):
     err = "<div class='msg err'>%s</div>" % html.escape(error) if error else ""
     # The action is spelled out rather than left to default to the current
@@ -8244,53 +8242,21 @@ def login_page(cfg, error=None):
     # which after a bookmark to a page that has moved is not the panel.
     return """<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel='icon' type='image/svg+xml' href='data:image/svg+xml,%%3Csvg xmlns=%%22http://www.w3.org/2000/svg%%22 viewBox=%%220 0 48 48%%22%%3E%%3Cg fill=%%22none%%22 stroke=%%22seagreen%%22 stroke-width=%%222.1%%22 stroke-linecap=%%22round%%22 stroke-linejoin=%%22round%%22%%3E%%3Cpath d=%%22M23.5 43C23 32 25 20 32 6%%22/%%3E%%3Cpath d=%%22M26.5 27C17.5 29 10 24.5 8 17c8.5-2 16 1.5 18.5 10Z%%22/%%3E%%3Cpath d=%%22M29 20C27.5 12.5 32 6.5 40 4c1 8-3 14-11 16Z%%22/%%3E%%3Cpath d=%%22M22.5 36C14 39 7.5 35.5 5 29c8-2.5 14.5 0.5 17.5 7Z%%22/%%3E%%3Cpath d=%%22M27 29c2-7 8-10.5 15-9-1 7.5-6.5 11-15 9Z%%22/%%3E%%3C/g%%3E%%3C/svg%%3E'/>-</span>"
-    pct = min(100, int(100.0 * used / total))
-    cls = "hot" if pct >= 90 else ("warn" if pct >= 75 else "")
-    return ("%d%% <span class='muted'>(%s از %s)</span>"
-            "<div class='bar'><i class='%s' style='width:%d%%'></i></div>"
-            % (pct, human(used), human(total), cls, pct))
-
-
-# ----------------------------------------------------------------- handler
-# Sessions live in the database, not in this process. They used to be a dict,
-# which meant every restart signed the operator out - and this panel restarts
-# whenever it is upgraded, whenever its port or path is changed, and after a
-# restore. Being signed out is not only an annoyance: without a session, a
-# visit to the bare address is answered with the same bare 404 a stranger
-# gets, which is how "the panel 404s sometimes" was really happening.
-#
-# Failed attempts stay in memory. Losing that count on restart only makes
-# guessing slightly easier for someone who cannot cause restarts anyway.
-ATTEMPTS = {}          # address -> [count, first_failure_time]
-ADMIN_CSP = ("default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
-             "img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; "
-             "form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'")
-
-
-# ---- Is a POST from this panel's own pages? (CSRF)
-#
-# The panel's session is a cookie, so a form on another site could make a
-# signed-in operator's browser post to it. The standard defence is the one the
-# browser itself backs - the same rules as Go's http.CrossOriginProtection and
-# OWASP's "Fetch Metadata" and "Origin" checks, in this order:
-#
-#   1. Sec-Fetch-Site, which a page cannot set or change, says who started the
-#      request. same-origin (and none, a person typing) is ours; same-site and
-#      cross-site are not.
-#   2. A browser too old to send it still sends Origin on a POST: it must be
-#      this panel's own host.
-#   3. Neither header: not a browser (curl, a script), and a request with no
-#      browser has no signed-in browser to be forged from.
-#
-# Behind a reverse proxy the Host this process sees may not be the one the
-# visitor typed. Step 1 does not look at Host, so a modern browser works behind
-# any proxy as it is. Only step 2 compares it, and X-Forwarded-Host and its
-# kin are NOT believed: anyone who can reach this port can send them. A proxy
-# that rewrites Host and a browser too old for step 1 are the one case that
-# needs the operator to name the public address - ADMIN_TRUSTED_ORIGINS in
-# admin.env, set with `smartdns-access origins`.
-DEFAULT_PORTS = {"http": 80, "https": 443}
+<link rel='icon' type='image/svg+xml' href='data:image/svg+xml,%%3Csvg xmlns=%%22http://www.w3.org/2000/svg%%22 viewBox=%%220 0 48 48%%22%%3E%%3Cg fill=%%22none%%22 stroke=%%22seagreen%%22 stroke-width=%%222.1%%22 stroke-linecap=%%22round%%22 stroke-linejoin=%%22round%%22%%3E%%3Cpath d=%%22M23.5 43C23 32 25 20 32 6%%22/%%3E%%3Cpath d=%%22M26.5 27C17.5 29 10 24.5 8 17c8.5-2 16 1.5 18.5 10Z%%22/%%3E%%3Cpath d=%%22M29 20C27.5 12.5 32 6.5 40 4c1 8-3 14-11 16Z%%22/%%3E%%3Cpath d=%%22M22.5 36C14 39 7.5 35.5 5 29c8-2.5 14.5 0.5 17.5 7Z%%22/%%3E%%3Cpath d=%%22M27 29c2-7 8-10.5 15-9-1 7.5-6.5 11-15 9Z%%22/%%3E%%3C/g%%3E%%3C/svg%%3E'/>
+<title>ورود · Tlkhoon-Dns</title>%s<style>%s</style></head><body class="solo">%s<div class="wrap">%s
+<div class="login">
+<div class="card"><h2>ورود به مرکز مدیریت</h2>
+<p class="sub">برای ادامه نام کاربری و رمز عبور را وارد کنید.</p>%s
+<form method="post" action="/%s/"><div class="f"><label>نام کاربری</label>
+<input name="username" autocomplete="username" dir="ltr" autocapitalize="none"
+spellcheck="false" autofocus style="width:100%%"></div>
+<div class="f"><label>رمز عبور</label>
+<input type="password" name="password" autocomplete="current-password" style="width:100%%"></div>
+<button type="submit" style="width:100%%">ورود</button></form></div>
+</div>%s</div></body></html>""" % (THEME_HEAD,
+                                   font_face("/" + cfg["ADMIN_PATH"]) + CSS,
+                                   THEME_BUTTON, brand_html(),
+                                   err, cfg["ADMIN_PATH"], footer_html())
 
 
 def origin_key(origin):
