@@ -5189,12 +5189,12 @@ COPY_JS = ("<script>(function(){var t;function toast(m){var d=document.getElemen
 
 def brand_html():
     return ("<div class='brand'><span class='mark'>%s</span>"
-            "<span class='name'>master dns</span></div>" % LOGO_SVG)
+            "<span class='name'>Tlkhoon-Dns</span></div>" % LOGO_SVG)
 
 
 def footer_html():
     v = app_version()
-    return "<footer>master dns%s</footer>" % (" v" + html.escape(v) if v else "")
+    return "<footer>Tlkhoon-Dns%s</footer>" % (" v" + html.escape(v) if v else "")
 
 
 def font_face(prefix):
