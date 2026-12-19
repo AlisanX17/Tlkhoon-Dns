@@ -60,8 +60,8 @@ ICONS_FILE = "/usr/local/share/smart-dns/icons.json"
 BLOCKS_FILE = "/usr/local/share/smart-dns/blocks.json"
 # Put there by the installer and served from here - see above about CDNs. The
 # version goes in the font's address, so a browser's kept copy is never stale.
-FONT_FILE = "/usr/local/share/smart-dns/Vazirmatn.woff2"
-FONT_VERSION = "33.0.3"
+FONT_FILE = "/usr/local/share/smart-dns/Estedad.woff2"
+FONT_VERSION = "estedad-8.5"
 # Written once a day by smartdns-operators.
 OPERATORS_FILE = "/var/lib/smart-dns/operators.json"
 
@@ -4541,7 +4541,7 @@ FX_CSS = LATIN_FACE + """
 *{scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:var(--line2);border-radius:8px}
-body{font-family:'MD Latin',Vazirmatn,system-ui,-apple-system,'Segoe UI',sans-serif;
+body{font-family:'MD Latin',Estedad,system-ui,-apple-system,'Segoe UI',sans-serif;
  font-feature-settings:'kern','liga';-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 input,select,textarea,button{font-family:inherit}
 @keyframes md-rise{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
@@ -4634,7 +4634,7 @@ html[dir=ltr] .side nav a:hover{transform:translateX(4px)}
  background:linear-gradient(135deg,var(--accent),var(--accent2))}
 .stat:nth-child(4n+1)::before{content:'●'}.stat:nth-child(4n+2)::before{content:'▲'}
 .stat:nth-child(4n+3)::before{content:'■'}.stat:nth-child(4n+4)::before{content:'◆'}
-.stat .n{font-family:'MD Latin',Vazirmatn,sans-serif;font-weight:700;letter-spacing:-.01em}
+.stat .n{font-family:'MD Latin',Estedad,sans-serif;font-weight:700;letter-spacing:-.01em}
 th{background:transparent;border-bottom:1px solid var(--line);font-size:11.5px;font-weight:600;
  color:var(--faint);text-transform:uppercase;letter-spacing:.05em}
 td{border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
@@ -4973,7 +4973,7 @@ footer{font-weight:650;letter-spacing:.02em}
 CSS = THEME_CSS + """
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);
- font:14px/1.7 Vazirmatn,system-ui,'Segoe UI',Tahoma,sans-serif;position:relative}
+ font:14px/1.7 Estedad,system-ui,'Segoe UI',Tahoma,sans-serif;position:relative}
 a{color:var(--accent);text-decoration:none}
 .wrap{max-width:1320px;margin:0 auto;padding:20px 24px 24px}
 header{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;
@@ -5371,10 +5371,10 @@ def footer_html():
 
 
 def font_face(prefix):
-    """Vazirmatn, from this panel. swap: the page is readable in the system
+    """Estedad, served by this panel. swap: the page is readable in the system
     font at once, on a slow line, and changes over when the font arrives."""
-    return ("@font-face{font-family:Vazirmatn;font-weight:100 900;"
-            "font-display:swap;src:url('%s/vazirmatn.woff2?v=%s') format('woff2')}\n"
+    return ("@font-face{font-family:Estedad;font-weight:100 900;"
+            "font-display:swap;src:url('%s/estedad.woff2?v=%s') format('woff2')}\n"
             % (prefix, FONT_VERSION))
 
 
@@ -9410,7 +9410,7 @@ class Admin(http.server.BaseHTTPRequestHandler):
         if rest is None:
             return self.lost()
         # Ahead of the session check: the sign-in page is drawn in it too.
-        if rest == "vazirmatn.woff2":
+        if rest == "estedad.woff2":
             return self.send_font()
         if rest == "logout":
             cookie = http.cookies.SimpleCookie(self.headers.get("Cookie", ""))
