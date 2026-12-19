@@ -15942,7 +15942,7 @@ exit 0
 #    exit; the first of them all is the way, the rest are only fallbacks.
 #    With more than one exit, each also gets upstreams of its own that put it
 #    first, for the customers the admin sent through it."""
-#    out = ["# The way to the exit - written by master dns: the installer, and\n"
+#    out = ["# The way to the exit - written by Tlkhoon-Dns: the installer, and\n"
 #           "# smartdns-sync when the admin panel turns this relay's tunnel on or off.\n"]
 #    order = order or [exit_ip]
 #    groups = [("to_exit", order)]
@@ -15968,7 +15968,7 @@ exit 0
 #
 #
 #def tunnel_nft_text(port, peer):
-#    return ("# written by master dns: the tunnel's port answers %(peer)s only\n"
+#    return ("# written by Tlkhoon-Dns: the tunnel's port answers %(peer)s only\n"
 #            "table inet smartdns_tunnel\n"
 #            "delete table inet smartdns_tunnel\n"
 #            "table inet smartdns_tunnel {\n"
@@ -16091,7 +16091,7 @@ exit 0
 #    if carried is None:
 #        carried = list(TUNNEL_PORTS[:2]) + [("api", API_TUNNEL_PORT, API_PORT)] + list(TUNNEL_PORTS[2:])
 #    ports = ", ".join('"127.0.0.1:%d=%d"' % (local, port) for _, local, port in carried)
-#    out = ["# written by master dns: the installer, or the admin panel's relays card\n"]
+#    out = ["# written by Tlkhoon-Dns: the installer, or the admin panel's relays card\n"]
 #    me = (CFG or {}).get("SELF_IP") or ""
 #    token = tunnel_token(secret, spec, me, exit_ip)
 #    if spec["direction"] == "l3":
@@ -16838,7 +16838,7 @@ exit 0
 #    changed = write_if_changed(os.path.join(where, "tunnel.toml"), text, 0o600)
 #    path, table = instance_nft(peer)
 #    if listen:
-#        rules = ("# written by master dns: the tunnel's port answers %s only\n"
+#        rules = ("# written by Tlkhoon-Dns: the tunnel's port answers %s only\n"
 #                 "table inet %s\ndelete table inet %s\ntable inet %s {\n    chain input {\n"
 #                 "        type filter hook input priority -5 ; policy accept ;\n"
 #                 "        tcp dport %d ip saddr != %s drop\n"
@@ -16915,7 +16915,7 @@ exit 0
 #
 #def exit_side_toml(relay, spec, secret, where):
 #    """A node's end of a relay's tunnel - the exit's, word for word."""
-#    out = ["# written by master dns: the admin panel's relays card\n"]
+#    out = ["# written by Tlkhoon-Dns: the admin panel's relays card\n"]
 #    me = (CFG or {}).get("SELF_IP") or ""
 #    token = tunnel_token(secret, spec, relay, me)
 #    if spec["direction"] == "l3":
@@ -18129,24 +18129,24 @@ exit 0
 #        return ""
 #
 #
-## The mark: a rounded tile in the accent colours with an M cut through it.
+## The Tlkhoon mark: a geometric T in an emerald rounded tile.
 #LOGO_SVG = ("<svg viewBox='0 0 32 32' aria-hidden='true'><defs>"
-#            "<linearGradient id='mg' x1='0' y1='0' x2='1' y2='1'>"
+#            "<linearGradient id='tg' x1='0' y1='0' x2='1' y2='1'>"
 #            "<stop offset='0' stop-color='var(--accent)'/>"
 #            "<stop offset='1' stop-color='var(--accent2)'/></linearGradient></defs>"
-#            "<rect width='32' height='32' rx='10' fill='url(#mg)'/>"
-#            "<path d='M8 23V9.5l8 8 8-8V23' fill='none' stroke='#fff' stroke-width='3'"
-#            " stroke-linecap='round' stroke-linejoin='round'/></svg>")
+#            "<rect width='32' height='32' rx='10' fill='color-mix(in srgb,var(--card) 85%,var(--accent))' stroke='var(--accent)' stroke-opacity='.35'/>"
+#            "<path d='M5.5 7h21v5.5H18.5V26h-5V12.5h-8z' fill='url(#tg)'/>"
+#            "<circle cx='24' cy='24' r='2.3' fill='#a7f3d0'/></svg>")
 #
 #
 #def brand_html():
 #    return ("<div class='brand'><span class='mark'>%s</span>"
-#            "<span class='name'>master dns</span></div>" % LOGO_SVG)
+#            "<span class='name'>Tlkhoon-Dns</span></div>" % LOGO_SVG)
 #
 #
 #def footer_html():
 #    v = app_version()
-#    return "<footer>master dns%s</footer>" % (" v" + html.escape(v) if v else "")
+#    return "<footer>Tlkhoon-Dns%s</footer>" % (" v" + html.escape(v) if v else "")
 #
 #
 #def brand():
@@ -18297,7 +18297,8 @@ exit 0
 #        inner = one_server_words(inner)
 #    return ("""<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
 #<meta name="viewport" content="width=device-width,initial-scale=1">
-#<title>%s</title>%s<style>%s</style></head><body><header class="top">%s<div class="tools">%s</div></header>
+#<link rel='icon' type='image/svg+xml' href='data:image/svg+xml,%%3Csvg xmlns=%%22http://www.w3.org/2000/svg%%22 viewBox=%%220 0 64 64%%22%%3E%%3Cdefs%%3E%%3ClinearGradient id=%%22g%%22 x1=%%220%%22 y1=%%220%%22 x2=%%221%%22 y2=%%221%%22%%3E%%3Cstop stop-color=%%22%%2310b981%%22/%%3E%%3Cstop offset=%%221%%22 stop-color=%%22%%23059669%%22/%%3E%%3C/linearGradient%%3E%%3C/defs%%3E%%3Crect width=%%2264%%22 height=%%2264%%22 rx=%%2218%%22 fill=%%22%%230b1714%%22/%%3E%%3Cpath d=%%22M12 14h40v10H36v28H26V24H12z%%22 fill=%%22url(%%23g)%%22/%%3E%%3Ccircle cx=%%2248%%22 cy=%%2248%%22 r=%%224%%22 fill=%%22%%23a7f3d0%%22/%%3E%%3C/svg%%3E'>
+#<title>%s · Tlkhoon-Dns</title>%s<style>%s</style></head><body><header class="top">%s<div class="tools">%s</div></header>
 #<main class="stage"><div class="card">%s</div>%s</main>%s</body></html>"""
 #            % (html.escape(brand()), THEME_HEAD, USER_CSS, brand_html(), THEME_BUTTON,
 #               inner, footer_html(), COPY_JS))
@@ -25023,9 +25024,9 @@ exit 0
 ## button, then on the other servers one by one as before. The installer is
 ## taken only when its hash is the one GitHub publishes for it - or, where a
 ## release carries none, when it is byte for byte the one on the main branch.
-#GITHUB_REPO = "AlsoAryan/Master-dns"
+#GITHUB_REPO = "AlisanX17/Tlkhoon-Dns"
 #GITHUB_API = "https://api.github.com/repos/%s/releases/latest" % GITHUB_REPO
-#GITHUB_RAW = "https://raw.githubusercontent.com/%s/main/master-dns.sh" % GITHUB_REPO
+#GITHUB_RAW = "https://raw.githubusercontent.com/%s/main/tlkhoon-dns.sh" % GITHUB_REPO
 #SELF_UPGRADE_DIR = "/var/lib/smart-dns/self-upgrade"
 #SELF_UPGRADE_UNIT = "smartdns-self-upgrade"
 #RELEASE_MAX = 30 * 1024 * 1024
@@ -25036,15 +25037,16 @@ exit 0
 #    """The latest release: {"version", "url", "sha", "page"}, or raises."""
 #    opener = opener or urllib.request.urlopen
 #    req = urllib.request.Request(GITHUB_API, headers={
-#        "Accept": "application/vnd.github+json", "User-Agent": "master-dns"})
+#        "Accept": "application/vnd.github+json", "User-Agent": "Tlkhoon-Dns"})
 #    with opener(req, timeout=30) as r:
 #        rel = json.loads(r.read(2 * 1024 * 1024))
 #    version = str(rel.get("tag_name") or "").lstrip("vV")
 #    if not version_key(version):
 #        raise RuntimeError("the latest release has no version: %r" % rel.get("tag_name"))
-#    asset = next((a for a in rel.get("assets") or [] if a.get("name") == "master-dns.sh"), None)
+#    asset = (next((a for a in rel.get("assets") or [] if a.get("name") == "tlkhoon-dns.sh"), None)
+#             or next((a for a in rel.get("assets") or [] if a.get("name") == "master-dns.sh"), None))
 #    if not asset:
-#        raise RuntimeError("the release %s has no master-dns.sh" % version)
+#        raise RuntimeError("the release %s has no Tlkhoon-Dns installer" % version)
 #    digest = str(asset.get("digest") or "")
 #    return {"version": version, "url": asset.get("browser_download_url"),
 #            "sha": digest[7:] if digest.startswith("sha256:") else None,
@@ -25056,7 +25058,7 @@ exit 0
 #    opener = opener or urllib.request.urlopen
 #
 #    def get(url):
-#        req = urllib.request.Request(url, headers={"User-Agent": "master-dns"})
+#        req = urllib.request.Request(url, headers={"User-Agent": "Tlkhoon-Dns"})
 #        with opener(req, timeout=120) as r:
 #            blob = r.read(RELEASE_MAX + 1)
 #        if len(blob) > RELEASE_MAX:
@@ -25358,7 +25360,7 @@ exit 0
 #                   else "")
 #    out.append(table)
 #    out.append("<form method='post' action='/%s/update-check' style='margin-top:8px'><button class='ghost'>بررسی "
-#               "دوباره</button></form><p class='muted'>پنل هر %d ساعت یک بار گیت‌هاب master-dns را چک "
+#               "دوباره</button></form><p class='muted'>پنل هر %d ساعت یک بار مخزن Tlkhoon-Dns را بررسی "
 #               "می‌کند. با زدن دکمه، نصب‌کننده از خود ریلیز دانلود می‌شود و فقط وقتی نصب می‌شود که هشش "
 #               "با هشی که گیت‌هاب منتشر کرده یکی باشد. اول همین سرور آپدیت می‌شود و بعد بقیهٔ سرورها "
 #               "یکی‌یکی. نسخهٔ قدیمی‌تر هرگز نصب نمی‌شود.</p></div>"
@@ -25938,7 +25940,7 @@ exit 0
 #            "<details style='margin-top:12px'><summary>نصب یک سرور خارج "
 #            "تازه</summary><ol class='muted'><li>آی‌پی سرور تازه را این بالا اضافه کنید.</li><li>روی "
 #            "آن سرور، با فایل نصب‌کنندهٔ همین نسخه، این را اجرا "
-#            "کنید:</li></ol><pre dir='ltr' style='white-space:pre-wrap;word-break:break-all'>sudo env ROLE=node PANEL_IP=%s SYNC_TOKEN=%s bash master-dns.sh</pre><p class='muted'>وقتی "
+#            "کنید:</li></ol><pre dir='ltr' style='white-space:pre-wrap;word-break:break-all'>sudo env ROLE=node PANEL_IP=%s SYNC_TOKEN=%s bash tlkhoon-dns.sh</pre><p class='muted'>وقتی "
 #            "در این جدول «وصل» شد، از ستون «سرور خارج» جدول رله‌ها رله‌هایی را که باید از آن بروند "
 #            "انتخاب کنید. توکن را فقط خودتان نگه دارید.</p></details>" % (html.escape(here or "آی‌پی-همین-سرور"), html.escape(token)))
 #    out.append("<p class='muted'>هر رله از سرور خارجی که برایش انتخاب شده می‌رود؛ اگر آن "
@@ -25968,7 +25970,7 @@ exit 0
 #            "<details style='margin-top:12px'><summary>نصب یک تک‌سرور "
 #            "تازه</summary><ol class='muted'><li>آی‌پی آن را این بالا اضافه کنید.</li><li>روی آن "
 #            "سرور، با فایل نصب‌کنندهٔ همین نسخه، این را اجرا "
-#            "کنید:</li></ol><pre dir='ltr' style='white-space:pre-wrap;word-break:break-all'>sudo env ROLE=single PANEL_IP=%s SYNC_TOKEN=%s bash master-dns.sh</pre><p class='muted'>توکن "
+#            "کنید:</li></ol><pre dir='ltr' style='white-space:pre-wrap;word-break:break-all'>sudo env ROLE=single PANEL_IP=%s SYNC_TOKEN=%s bash tlkhoon-dns.sh</pre><p class='muted'>توکن "
 #            "را فقط خودتان نگه دارید.</p></details>"
 #            % (html.escape(here or "آی‌پی-همین-سرور"), html.escape(token)))
 #    out.append("<p class='muted'>تک‌سرور یک سرور در کشوری دیگر است که هم ورودی است و هم "
@@ -28745,7 +28747,7 @@ exit 0
 #        "<button type='button' class='ghost' data-copy='%s'>کپی</button></div>"
 #        "<div class='codebox'><div><small>امتحان</small><code dir='ltr'>%s</code></div>"
 #        "<button type='button' class='ghost' data-copy='%s'>کپی</button></div>"
-#        "<p class='muted'>راهنمای کامل: <a href='https://github.com/AlsoAryan/Master-dns/blob/main/"
+#        "<p class='muted'>راهنمای کامل: <a href='https://github.com/AlisanX17/Tlkhoon-Dns/blob/main/"
 #        "docs/bot-api.md' target='_blank' rel='noopener'>docs/bot-api.md</a>. اگر سرور یا "
 #        "دیتاسنتر فایروال دارد، پورت <b>۸۴۴۵</b> را باز کنید.</p></div>"
 #        % ("ok" if live else "warn", live, html.escape(url), html.escape(url, quote=True),
@@ -28772,7 +28774,7 @@ exit 0
 #        hook = ("<details class='hook'%s><summary>اطلاع‌رسانی به ربات (webhook)</summary>"
 #                "<form method='post' action='/%s/api-webhook-save' class='row'>"
 #                "<input type='hidden' name='id' value='%d'><input name='url' value='%s' dir='ltr' "
-#                "placeholder='https://bot.example.com/master-dns'><button>ذخیره</button></form>"
+#                "placeholder='https://bot.example.com/tlkhoon-dns'><button>ذخیره</button></form>"
 #                "<div>%s</div></details>"
 #                % (" open" if r["webhook_url"] else "", p, r["id"],
 #                   html.escape(r["webhook_url"] or "", quote=True), sent))
@@ -30202,7 +30204,7 @@ exit 0
 #        body, banner = one_server_words(body), one_server_words(banner)
 #    return ("""<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
 #<meta name="viewport" content="width=device-width,initial-scale=1">
-#<link rel='icon' type='image/svg+xml' href='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop stop-color=%22%2310b981%22/%3E%3Cstop offset=%221%22 stop-color=%22%23059669%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2218%22 fill=%22%230b1714%22/%3E%3Cpath d=%22M12 14h40v10H36v28H26V24H12z%22 fill=%22url(%23g)%22/%3E%3Ccircle cx=%2248%22 cy=%2248%22 r=%224%22 fill=%22%23a7f3d0%22/%3E%3C/svg%3E'>
+#<link rel='icon' type='image/svg+xml' href='data:image/svg+xml,%%3Csvg xmlns=%%22http://www.w3.org/2000/svg%%22 viewBox=%%220 0 64 64%%22%%3E%%3Cdefs%%3E%%3ClinearGradient id=%%22g%%22 x1=%%220%%22 y1=%%220%%22 x2=%%221%%22 y2=%%221%%22%%3E%%3Cstop stop-color=%%22%%2310b981%%22/%%3E%%3Cstop offset=%%221%%22 stop-color=%%22%%23059669%%22/%%3E%%3C/linearGradient%%3E%%3C/defs%%3E%%3Crect width=%%2264%%22 height=%%2264%%22 rx=%%2218%%22 fill=%%22%%230b1714%%22/%%3E%%3Cpath d=%%22M12 14h40v10H36v28H26V24H12z%%22 fill=%%22url(%%23g)%%22/%%3E%%3Ccircle cx=%%2248%%22 cy=%%2248%%22 r=%%224%%22 fill=%%22%%23a7f3d0%%22/%%3E%%3C/svg%%3E'>
 #<title>%s · Tlkhoon-Dns</title>%s<style>%s</style></head>
 #<body><div class="shell"><aside class="side">%s<nav>%s<a class='out' href='/%s/logout'>خروج</a></nav></aside>
 #<main class="wrap"><div class="topbar"><h1>%s</h1><div class="tools">%s</div></div>
@@ -30220,7 +30222,7 @@ exit 0
 #    # which after a bookmark to a page that has moved is not the panel.
 #    return """<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
 #<meta name="viewport" content="width=device-width,initial-scale=1">
-#<link rel='icon' type='image/svg+xml' href='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop stop-color=%22%2310b981%22/%3E%3Cstop offset=%221%22 stop-color=%22%23059669%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2218%22 fill=%22%230b1714%22/%3E%3Cpath d=%22M12 14h40v10H36v28H26V24H12z%22 fill=%22url(%23g)%22/%3E%3Ccircle cx=%2248%22 cy=%2248%22 r=%224%22 fill=%22%23a7f3d0%22/%3E%3C/svg%3E'>
+#<link rel='icon' type='image/svg+xml' href='data:image/svg+xml,%%3Csvg xmlns=%%22http://www.w3.org/2000/svg%%22 viewBox=%%220 0 64 64%%22%%3E%%3Cdefs%%3E%%3ClinearGradient id=%%22g%%22 x1=%%220%%22 y1=%%220%%22 x2=%%221%%22 y2=%%221%%22%%3E%%3Cstop stop-color=%%22%%2310b981%%22/%%3E%%3Cstop offset=%%221%%22 stop-color=%%22%%23059669%%22/%%3E%%3C/linearGradient%%3E%%3C/defs%%3E%%3Crect width=%%2264%%22 height=%%2264%%22 rx=%%2218%%22 fill=%%22%%230b1714%%22/%%3E%%3Cpath d=%%22M12 14h40v10H36v28H26V24H12z%%22 fill=%%22url(%%23g)%%22/%%3E%%3Ccircle cx=%%2248%%22 cy=%%2248%%22 r=%%224%%22 fill=%%22%%23a7f3d0%%22/%%3E%%3C/svg%%3E'>
 #<title>ورود · Tlkhoon-Dns</title>%s<style>%s</style></head><body class="solo">%s<div class="wrap">%s
 #<div class="login">
 #<div class="card"><h2>ورود به مرکز مدیریت</h2>
@@ -32612,7 +32614,7 @@ exit 0
 #                       "کم آمدن حافظه، پر شدن جدول اتصال‌ها", kernel, pre))
 #
 #        out.append("<div id='bot'></div><div class='card'><h2>ربات تلگرام "
-#                   "<span class='muted'>(master-dns-bot)</span></h2>")
+#                   "<span class='muted'>(Tlkhoon-Dns Bot)</span></h2>")
 #        if read_env(BOT_ENV).get("BOT_TOKEN"):
 #            out.append(pre(bot_journal(60).strip() or "(چیزی نیست)"))
 #            out.append("<p class='muted'><a href='/%s/bot?log=1'>۲۰۰ خط آخر</a> · توکن "
@@ -33443,7 +33445,7 @@ exit 0
 #                      " next_at) VALUES (?, 'ping', ?, ?, ?)",
 #                      (kid, json.dumps({"event": "ping", "created_at": stamp,
 #                                        "telegram_id": None, "user_id": None,
-#                                        "data": {"text": "آزمایش از پنل master-dns"}},
+#                                        "data": {"text": "آزمایش از پنل Tlkhoon-Dns"}},
 #                                       ensure_ascii=False), stamp, stamp))
 #            return self.redirect("api?m=خبر آزمایشی در صف است؛ چند ثانیه دیگر وضعیتش "
 #                                 "پایین همین صفحه دیده می‌شود")
