@@ -136,6 +136,13 @@ cfg = {"ADMIN_PATH": "p"}
 pages = [("admin page", admin.page("خانه", "<p>x</p>", cfg)),
          ("admin login", admin.login_page(cfg)),
          ("users page", sync.user_page("<p>x</p>"))]
+check("the customer panel uses the Tlkhoon-Dns brand",
+      "Tlkhoon-Dns" in sync.brand_html() and "master dns" not in sync.brand_html().lower())
+check("admin, login and customer pages carry the branded favicon",
+      all("image/svg+xml" in out for _, out in pages))
+check("the updater targets the Tlkhoon-Dns repository and primary installer",
+      'GITHUB_REPO = "AlisanX17/Tlkhoon-Dns"' in admin_src and
+      'main/tlkhoon-dns.sh' in admin_src)
 for label, out in pages:
     head, _, body = out.partition("</head>")
     check("%s: the choice is restored in <head>" % label,

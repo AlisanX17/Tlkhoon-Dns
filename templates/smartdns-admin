@@ -3072,9 +3072,9 @@ def version_key(v):
 # button, then on the other servers one by one as before. The installer is
 # taken only when its hash is the one GitHub publishes for it - or, where a
 # release carries none, when it is byte for byte the one on the main branch.
-GITHUB_REPO = "AlsoAryan/Master-dns"
+GITHUB_REPO = "AlisanX17/Tlkhoon-Dns"
 GITHUB_API = "https://api.github.com/repos/%s/releases/latest" % GITHUB_REPO
-GITHUB_RAW = "https://raw.githubusercontent.com/%s/main/master-dns.sh" % GITHUB_REPO
+GITHUB_RAW = "https://raw.githubusercontent.com/%s/main/tlkhoon-dns.sh" % GITHUB_REPO
 SELF_UPGRADE_DIR = "/var/lib/smart-dns/self-upgrade"
 SELF_UPGRADE_UNIT = "smartdns-self-upgrade"
 RELEASE_MAX = 30 * 1024 * 1024
@@ -3085,15 +3085,16 @@ def github_latest(opener=None):
     """The latest release: {"version", "url", "sha", "page"}, or raises."""
     opener = opener or urllib.request.urlopen
     req = urllib.request.Request(GITHUB_API, headers={
-        "Accept": "application/vnd.github+json", "User-Agent": "master-dns"})
+        "Accept": "application/vnd.github+json", "User-Agent": "Tlkhoon-Dns"})
     with opener(req, timeout=30) as r:
         rel = json.loads(r.read(2 * 1024 * 1024))
     version = str(rel.get("tag_name") or "").lstrip("vV")
     if not version_key(version):
         raise RuntimeError("the latest release has no version: %r" % rel.get("tag_name"))
-    asset = next((a for a in rel.get("assets") or [] if a.get("name") == "master-dns.sh"), None)
+    asset = (next((a for a in rel.get("assets") or [] if a.get("name") == "tlkhoon-dns.sh"), None)
+             or next((a for a in rel.get("assets") or [] if a.get("name") == "master-dns.sh"), None))
     if not asset:
-        raise RuntimeError("the release %s has no master-dns.sh" % version)
+        raise RuntimeError("the release %s has no Tlkhoon-Dns installer" % version)
     digest = str(asset.get("digest") or "")
     return {"version": version, "url": asset.get("browser_download_url"),
             "sha": digest[7:] if digest.startswith("sha256:") else None,
@@ -3407,7 +3408,7 @@ def github_card(p):
                    else "")
     out.append(table)
     out.append("<form method='post' action='/%s/update-check' style='margin-top:8px'><button class='ghost'>بررسی "
-               "دوباره</button></form><p class='muted'>پنل هر %d ساعت یک بار گیت‌هاب master-dns را چک "
+               "دوباره</button></form><p class='muted'>پنل هر %d ساعت یک بار مخزن Tlkhoon-Dns را بررسی "
                "می‌کند. با زدن دکمه، نصب‌کننده از خود ریلیز دانلود می‌شود و فقط وقتی نصب می‌شود که هشش "
                "با هشی که گیت‌هاب منتشر کرده یکی باشد. اول همین سرور آپدیت می‌شود و بعد بقیهٔ سرورها "
                "یکی‌یکی. نسخهٔ قدیمی‌تر هرگز نصب نمی‌شود.</p></div>"
@@ -3987,7 +3988,7 @@ def nodes_card(p):
             "<details style='margin-top:12px'><summary>نصب یک سرور خارج "
             "تازه</summary><ol class='muted'><li>آی‌پی سرور تازه را این بالا اضافه کنید.</li><li>روی "
             "آن سرور، با فایل نصب‌کنندهٔ همین نسخه، این را اجرا "
-            "کنید:</li></ol><pre dir='ltr' style='white-space:pre-wrap;word-break:break-all'>sudo env ROLE=node PANEL_IP=%s SYNC_TOKEN=%s bash master-dns.sh</pre><p class='muted'>وقتی "
+            "کنید:</li></ol><pre dir='ltr' style='white-space:pre-wrap;word-break:break-all'>sudo env ROLE=node PANEL_IP=%s SYNC_TOKEN=%s bash tlkhoon-dns.sh</pre><p class='muted'>وقتی "
             "در این جدول «وصل» شد، از ستون «سرور خارج» جدول رله‌ها رله‌هایی را که باید از آن بروند "
             "انتخاب کنید. توکن را فقط خودتان نگه دارید.</p></details>" % (html.escape(here or "آی‌پی-همین-سرور"), html.escape(token)))
     out.append("<p class='muted'>هر رله از سرور خارجی که برایش انتخاب شده می‌رود؛ اگر آن "
@@ -6794,7 +6795,7 @@ def api_hero_card(p, live):
         "<button type='button' class='ghost' data-copy='%s'>کپی</button></div>"
         "<div class='codebox'><div><small>امتحان</small><code dir='ltr'>%s</code></div>"
         "<button type='button' class='ghost' data-copy='%s'>کپی</button></div>"
-        "<p class='muted'>راهنمای کامل: <a href='https://github.com/AlsoAryan/Master-dns/blob/main/"
+        "<p class='muted'>راهنمای کامل: <a href='https://github.com/AlisanX17/Tlkhoon-Dns/blob/main/"
         "docs/bot-api.md' target='_blank' rel='noopener'>docs/bot-api.md</a>. اگر سرور یا "
         "دیتاسنتر فایروال دارد، پورت <b>۸۴۴۵</b> را باز کنید.</p></div>"
         % ("ok" if live else "warn", live, html.escape(url), html.escape(url, quote=True),
@@ -10661,7 +10662,7 @@ class Admin(http.server.BaseHTTPRequestHandler):
                        "کم آمدن حافظه، پر شدن جدول اتصال‌ها", kernel, pre))
 
         out.append("<div id='bot'></div><div class='card'><h2>ربات تلگرام "
-                   "<span class='muted'>(master-dns-bot)</span></h2>")
+                   "<span class='muted'>(Tlkhoon-Dns Bot)</span></h2>")
         if read_env(BOT_ENV).get("BOT_TOKEN"):
             out.append(pre(bot_journal(60).strip() or "(چیزی نیست)"))
             out.append("<p class='muted'><a href='/%s/bot?log=1'>۲۰۰ خط آخر</a> · توکن "
@@ -11492,7 +11493,7 @@ class Admin(http.server.BaseHTTPRequestHandler):
                       " next_at) VALUES (?, 'ping', ?, ?, ?)",
                       (kid, json.dumps({"event": "ping", "created_at": stamp,
                                         "telegram_id": None, "user_id": None,
-                                        "data": {"text": "آزمایش از پنل master-dns"}},
+                                        "data": {"text": "آزمایش از پنل Tlkhoon-Dns"}},
                                        ensure_ascii=False), stamp, stamp))
             return self.redirect("api?m=خبر آزمایشی در صف است؛ چند ثانیه دیگر وضعیتش "
                                  "پایین همین صفحه دیده می‌شود")

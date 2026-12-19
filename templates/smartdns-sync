@@ -2127,7 +2127,7 @@ def exit_conf_text(exit_ip, tunnel, order=None, down=(), nodes=None):
     exit; the first of them all is the way, the rest are only fallbacks.
     With more than one exit, each also gets upstreams of its own that put it
     first, for the customers the admin sent through it."""
-    out = ["# The way to the exit - written by master dns: the installer, and\n"
+    out = ["# The way to the exit - written by Tlkhoon-Dns: the installer, and\n"
            "# smartdns-sync when the admin panel turns this relay's tunnel on or off.\n"]
     order = order or [exit_ip]
     groups = [("to_exit", order)]
@@ -2153,7 +2153,7 @@ def exit_conf_text(exit_ip, tunnel, order=None, down=(), nodes=None):
 
 
 def tunnel_nft_text(port, peer):
-    return ("# written by master dns: the tunnel's port answers %(peer)s only\n"
+    return ("# written by Tlkhoon-Dns: the tunnel's port answers %(peer)s only\n"
             "table inet smartdns_tunnel\n"
             "delete table inet smartdns_tunnel\n"
             "table inet smartdns_tunnel {\n"
@@ -2276,7 +2276,7 @@ def tunnel_toml_text(spec, exit_ip, secret, carried=None):
     if carried is None:
         carried = list(TUNNEL_PORTS[:2]) + [("api", API_TUNNEL_PORT, API_PORT)] + list(TUNNEL_PORTS[2:])
     ports = ", ".join('"127.0.0.1:%d=%d"' % (local, port) for _, local, port in carried)
-    out = ["# written by master dns: the installer, or the admin panel's relays card\n"]
+    out = ["# written by Tlkhoon-Dns: the installer, or the admin panel's relays card\n"]
     me = (CFG or {}).get("SELF_IP") or ""
     token = tunnel_token(secret, spec, me, exit_ip)
     if spec["direction"] == "l3":
@@ -3023,7 +3023,7 @@ def run_instance(peer, text, listen):
     changed = write_if_changed(os.path.join(where, "tunnel.toml"), text, 0o600)
     path, table = instance_nft(peer)
     if listen:
-        rules = ("# written by master dns: the tunnel's port answers %s only\n"
+        rules = ("# written by Tlkhoon-Dns: the tunnel's port answers %s only\n"
                  "table inet %s\ndelete table inet %s\ntable inet %s {\n    chain input {\n"
                  "        type filter hook input priority -5 ; policy accept ;\n"
                  "        tcp dport %d ip saddr != %s drop\n"
@@ -3100,7 +3100,7 @@ def apply_node_tunnels(raw):
 
 def exit_side_toml(relay, spec, secret, where):
     """A node's end of a relay's tunnel - the exit's, word for word."""
-    out = ["# written by master dns: the admin panel's relays card\n"]
+    out = ["# written by Tlkhoon-Dns: the admin panel's relays card\n"]
     me = (CFG or {}).get("SELF_IP") or ""
     token = tunnel_token(secret, spec, relay, me)
     if spec["direction"] == "l3":
@@ -4314,24 +4314,24 @@ def app_version():
         return ""
 
 
-# The mark: a rounded tile in the accent colours with an M cut through it.
+# The Tlkhoon mark: a geometric T in an emerald rounded tile.
 LOGO_SVG = ("<svg viewBox='0 0 32 32' aria-hidden='true'><defs>"
-            "<linearGradient id='mg' x1='0' y1='0' x2='1' y2='1'>"
+            "<linearGradient id='tg' x1='0' y1='0' x2='1' y2='1'>"
             "<stop offset='0' stop-color='var(--accent)'/>"
             "<stop offset='1' stop-color='var(--accent2)'/></linearGradient></defs>"
-            "<rect width='32' height='32' rx='10' fill='url(#mg)'/>"
-            "<path d='M8 23V9.5l8 8 8-8V23' fill='none' stroke='#fff' stroke-width='3'"
-            " stroke-linecap='round' stroke-linejoin='round'/></svg>")
+            "<rect width='32' height='32' rx='10' fill='color-mix(in srgb,var(--card) 85%,var(--accent))' stroke='var(--accent)' stroke-opacity='.35'/>"
+            "<path d='M5.5 7h21v5.5H18.5V26h-5V12.5h-8z' fill='url(#tg)'/>"
+            "<circle cx='24' cy='24' r='2.3' fill='#a7f3d0'/></svg>")
 
 
 def brand_html():
     return ("<div class='brand'><span class='mark'>%s</span>"
-            "<span class='name'>master dns</span></div>" % LOGO_SVG)
+            "<span class='name'>Tlkhoon-Dns</span></div>" % LOGO_SVG)
 
 
 def footer_html():
     v = app_version()
-    return "<footer>master dns%s</footer>" % (" v" + html.escape(v) if v else "")
+    return "<footer>Tlkhoon-Dns%s</footer>" % (" v" + html.escape(v) if v else "")
 
 
 def brand():
@@ -4482,7 +4482,8 @@ def user_page(inner):
         inner = one_server_words(inner)
     return ("""<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>%s</title>%s<style>%s</style></head><body><header class="top">%s<div class="tools">%s</div></header>
+<link rel='icon' type='image/svg+xml' href='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop stop-color=%22%2310b981%22/%3E%3Cstop offset=%221%22 stop-color=%22%23059669%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2218%22 fill=%22%230b1714%22/%3E%3Cpath d=%22M12 14h40v10H36v28H26V24H12z%22 fill=%22url(%23g)%22/%3E%3Ccircle cx=%2248%22 cy=%2248%22 r=%224%22 fill=%22%23a7f3d0%22/%3E%3C/svg%3E'>
+<title>%s · Tlkhoon-Dns</title>%s<style>%s</style></head><body><header class="top">%s<div class="tools">%s</div></header>
 <main class="stage"><div class="card">%s</div>%s</main>%s</body></html>"""
             % (html.escape(brand()), THEME_HEAD, USER_CSS, brand_html(), THEME_BUTTON,
                inner, footer_html(), COPY_JS))
