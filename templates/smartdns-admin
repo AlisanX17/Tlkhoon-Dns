@@ -3091,7 +3091,8 @@ def github_latest(opener=None):
     version = str(rel.get("tag_name") or "").lstrip("vV")
     if not version_key(version):
         raise RuntimeError("the latest release has no version: %r" % rel.get("tag_name"))
-    asset = (next((a for a in rel.get("assets") or [] if a.get("name") == "tlkhoon-dns.sh"), None)\n             or next((a for a in rel.get("assets") or [] if a.get("name") == "master-dns.sh"), None))
+    asset = (next((a for a in rel.get("assets") or [] if a.get("name") == "tlkhoon-dns.sh"), None)
+             or next((a for a in rel.get("assets") or [] if a.get("name") == "master-dns.sh"), None))
     if not asset:
         raise RuntimeError("the release %s has no Tlkhoon-Dns installer" % version)
     digest = str(asset.get("digest") or "")
