@@ -17734,8 +17734,8 @@ exit 0
 #DARK = """color-scheme:dark;
 # --bg:#050507;--card:#0c0d11;--line:#1a1c23;--line2:#272b36;--row:#12141a;
 # --track:#0a0b0e;--fg:#ececf1;--head:#dcdce6;--muted:#8a8f9e;--dim:#a0a5b3;
-# --faint:#6a6f7d;--accent:#5aa2ff;--accent2:#8ab8ff;--btn:#2563eb;
-# --btn-hover:#3b78f0;--on-btn:#ffffff;--danger:#7a2c3a;--warn:#e3b341;
+# --faint:#6a6f7d;--accent:#10b981;--accent2:#34d399;--btn:#047857;
+# --btn-hover:#065f46;--on-btn:#ffffff;--danger:#7a2c3a;--warn:#e3b341;
 # --bad:#ff6b81;--good-bg:color-mix(in srgb,var(--accent) 14%,var(--card));
 # --err-bg:#1f0f13;--warn-bg:#1f1a0c;--warn-line:#5e4d25;
 # --c-blue:#3b82f6;--c-pink:#ec4899;--c-green:#22c55e;--c-red:#ef4444;--c-purple:#8b5cf6;--c-orange:#f97316;--sun:inline;--moon:none;
@@ -17744,8 +17744,8 @@ exit 0
 #LIGHT = """color-scheme:light;
 # --bg:#f3f5f9;--card:#ffffff;--line:#e7eaf1;--line2:#d4d9e4;--row:#eff1f6;
 # --track:#e9ecf3;--fg:#0f1523;--head:#1a2234;--muted:#5a6578;--dim:#4f5b70;
-# --faint:#68748a;--accent:#1d5fd6;--accent2:#2563eb;--btn:#1f5fe0;
-# --btn-hover:#1a50bf;--on-btn:#ffffff;--danger:#cf222e;--warn:#9a6700;
+# --faint:#68748a;--accent:#047857;--accent2:#059669;--btn:#047857;
+# --btn-hover:#065f46;--on-btn:#ffffff;--danger:#cf222e;--warn:#9a6700;
 # --bad:#cf222e;--good-bg:color-mix(in srgb,var(--accent) 12%,var(--card));
 # --err-bg:#ffebe9;--warn-bg:#fff8c5;--warn-line:#d4a72c;
 # --c-blue:#3b82f6;--c-pink:#ec4899;--c-green:#22c55e;--c-red:#ef4444;--c-purple:#8b5cf6;--c-orange:#f97316;--sun:none;--moon:inline;
@@ -17762,8 +17762,8 @@ exit 0
 #               "--accent:#c2410c;--accent2:#ea580c;--btn:#c2410c;--btn-hover:#9a3412"),
 #    "red": ("--accent:#ff6b6b;--accent2:#ff8e8e;--btn:#dc2626;--btn-hover:#ef4444",
 #            "--accent:#c62828;--accent2:#dc2626;--btn:#c62828;--btn-hover:#a61e1e"),
-#    "green": ("--accent:#4ade80;--accent2:#86efac;--btn:#15803d;--btn-hover:#16a34a",
-#              "--accent:#15803d;--accent2:#16a34a;--btn:#15803d;--btn-hover:#166534"),
+#    "green": ("--accent:#10b981;--accent2:#34d399;--btn:#047857;--btn-hover:#065f46",
+#              "--accent:#047857;--accent2:#059669;--btn:#047857;--btn-hover:#065f46"),
 #}
 #
 #
@@ -23401,7 +23401,7 @@ exit 0
 #        % (" peak" if h == peak and hours[h] else "", h, html.escape(human(hours[h])),
 #           max(2, int(100.0 * hours[h] / top)) if hours[h] else 0, "%02d" % h if h % 3 == 0 else "")
 #        for h in range(24))
-#    out = ["<div class='card'><h2>ساعت‌های شلوغ و مصرف سرویس‌ها</h2>"]
+#    out = ["<div class='card'><h2>ساعت‌های شلوغ و مصرف بازی‌ها و سرویس‌ها</h2>"]
 #    if any(hours):
 #        out.append("<h3 class='chart-h'>ساعت‌های شبانه‌روز (۷ روز اخیر، به وقت تهران)</h3>"
 #                   "<div class='hours' dir='ltr'>%s</div><p class='muted'>شلوغ‌ترین ساعت: <b>%02d تا "
@@ -23409,13 +23409,14 @@ exit 0
 #                   "می‌رسد، وقت اضافه‌کردن سرور است.</p>"
 #                   % (bars, peak, (peak + 1) % 24, human(hours[peak])))
 #    if services:
-#        out.append("<h3 class='chart-h'>سرویس‌ها (۳۰ روز اخیر)</h3><table>")
+#        out.append("<h3 class='chart-h'>بازی‌ها و سرویس‌ها (۳۰ روز اخیر، تجمیعی)</h3><table>")
 #        for name, n in services:
 #            pct = round(100.0 * n / whole) if whole else 0
 #            out.append("<tr><td>%s</td><td dir='ltr'>%s</td><td style='min-width:160px'>%d٪"
 #                       "<div class='bar'><i style='width:%d%%'></i></div></td></tr>"
 #                       % (html.escape(name), human(n), pct, pct))
 #        out.append("</table>")
+#        out.append("<p class='muted'>این آمار تجمیعی است و مصرف دست‌کم پنج مشتری را نشان می‌دهد؛ از آن نمی‌توان بازیِ در حال اجرای هر کاربر را به‌صورت زنده تشخیص داد.</p>")
 #    out.append("</div>")
 #    return "".join(out)
 #
@@ -25727,7 +25728,8 @@ exit 0
 #            out.append("<p class='muted'>و %d نفر دیگر.</p>" % (len(rows) - most))
 #    out.append("<p class='muted'>«آنلاین» یعنی در ۳ دقیقهٔ گذشته از مسیر رله ترافیک داشته است. فقط "
 #               "سرویس‌هایی که قالبش از رله می‌برد شمرده می‌شوند؛ کسی که فقط چیزهای دیگر را باز کرده "
-#               "این‌جا نمی‌آید.</p></div>")
+#               "این‌جا نمی‌آید. گزارش بازی‌ها فقط به‌صورت تجمیعی و با حداقل پنج مشتری نمایش داده می‌شود؛ "
+#               "اجرای زندهٔ بازی برای هر کاربر از این داده‌ها قابل تشخیص نیست.</p></div>")
 #    return "".join(out)
 #
 #
@@ -26421,8 +26423,8 @@ exit 0
 #DARK = """color-scheme:dark;
 # --bg:#050507;--card:#0c0d11;--line:#1a1c23;--line2:#272b36;--row:#12141a;
 # --track:#0a0b0e;--fg:#ececf1;--head:#dcdce6;--muted:#8a8f9e;--dim:#a0a5b3;
-# --faint:#6a6f7d;--accent:#5aa2ff;--accent2:#8ab8ff;--btn:#2563eb;
-# --btn-hover:#3b78f0;--on-btn:#ffffff;--danger:#7a2c3a;--warn:#e3b341;
+# --faint:#6a6f7d;--accent:#10b981;--accent2:#34d399;--btn:#047857;
+# --btn-hover:#065f46;--on-btn:#ffffff;--danger:#7a2c3a;--warn:#e3b341;
 # --bad:#ff6b81;--good-bg:color-mix(in srgb,var(--accent) 14%,var(--card));
 # --err-bg:#1f0f13;--warn-bg:#1f1a0c;--warn-line:#5e4d25;
 # --c-blue:#3b82f6;--c-pink:#ec4899;--c-green:#22c55e;--c-red:#ef4444;--c-purple:#8b5cf6;--c-orange:#f97316;--sun:inline;--moon:none;
@@ -26431,14 +26433,14 @@ exit 0
 #LIGHT = """color-scheme:light;
 # --bg:#f3f5f9;--card:#ffffff;--line:#e7eaf1;--line2:#d4d9e4;--row:#eff1f6;
 # --track:#e9ecf3;--fg:#0f1523;--head:#1a2234;--muted:#5a6578;--dim:#4f5b70;
-# --faint:#68748a;--accent:#1d5fd6;--accent2:#2563eb;--btn:#1f5fe0;
-# --btn-hover:#1a50bf;--on-btn:#ffffff;--danger:#cf222e;--warn:#9a6700;
+# --faint:#68748a;--accent:#047857;--accent2:#059669;--btn:#047857;
+# --btn-hover:#065f46;--on-btn:#ffffff;--danger:#cf222e;--warn:#9a6700;
 # --bad:#cf222e;--good-bg:color-mix(in srgb,var(--accent) 12%,var(--card));
 # --err-bg:#ffebe9;--warn-bg:#fff8c5;--warn-line:#d4a72c;
 # --c-blue:#3b82f6;--c-pink:#ec4899;--c-green:#22c55e;--c-red:#ef4444;--c-purple:#8b5cf6;--c-orange:#f97316;--sun:none;--moon:inline;
 # --shadow:0 1px 0 rgba(255,255,255,.8) inset,0 16px 40px -28px rgba(30,41,80,.28);
 # --pop:0 16px 44px rgba(30,41,80,.18)"""
-## Blue is the default and lives in DARK / LIGHT above. Each other accent only
+## Emerald is the default and lives in DARK / LIGHT above. Each other accent only
 ## swaps the four names that carry it, once for each theme.
 #ACCENTS = {
 #    "pink": ("--accent:#ff7eb6;--accent2:#ff9cc8;--btn:#c2185b;--btn-hover:#d81b6a",
@@ -26449,8 +26451,8 @@ exit 0
 #               "--accent:#c2410c;--accent2:#ea580c;--btn:#c2410c;--btn-hover:#9a3412"),
 #    "red": ("--accent:#ff6b6b;--accent2:#ff8e8e;--btn:#dc2626;--btn-hover:#ef4444",
 #            "--accent:#c62828;--accent2:#dc2626;--btn:#c62828;--btn-hover:#a61e1e"),
-#    "green": ("--accent:#4ade80;--accent2:#86efac;--btn:#15803d;--btn-hover:#16a34a",
-#              "--accent:#15803d;--accent2:#16a34a;--btn:#15803d;--btn-hover:#166534"),
+#    "green": ("--accent:#10b981;--accent2:#34d399;--btn:#047857;--btn-hover:#065f46",
+#              "--accent:#047857;--accent2:#059669;--btn:#047857;--btn-hover:#065f46"),
 #}
 #
 #
@@ -26700,7 +26702,14 @@ exit 0
 #body::before{will-change:transform}
 #/* The drifting backdrop, the sidebar's glow and the logo never stop; on a phone, or anything
 #   without a pointer, that is battery for nothing. They stay on a desktop. */
+#/* Tlkhoon identity: a quiet emerald watermark behind the dashboard */
+#.shell{position:relative;z-index:1}
+#body::after{content:'T';position:fixed;z-index:0;pointer-events:none;user-select:none;
+# inset-inline-end:2vw;bottom:-.22em;font:900 clamp(260px,48vw,680px)/1 'MD Latin',Vazirmatn,sans-serif;
+# letter-spacing:-.12em;color:color-mix(in srgb,var(--accent) 3.2%,transparent);
+# text-shadow:0 0 90px color-mix(in srgb,var(--accent) 4%,transparent)}
 #@media (max-width:999px),(hover:none){body::before,.side::before,.brand .mark,.brand .name{animation:none}}
+#@media (max-width:999px),(hover:none){body::after{font-size:82vw;inset-inline-end:-18vw;bottom:-.12em;opacity:.65}}
 #button:disabled{opacity:.55;cursor:not-allowed}
 #button:not(.ghost):not(.del):not(.theme):not(.dot):not(:disabled):hover{
 # box-shadow:0 10px 22px -12px color-mix(in srgb,var(--accent) 75%,transparent)}
@@ -27096,7 +27105,7 @@ exit 0
 #
 #
 ## The mark: a rounded tile in the accent colours with an M cut through it.
-#LOGO_SVG = ("<svg viewBox='0 0 32 32' aria-hidden='true'><defs><linearGradient id='mg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='var(--accent)'/><stop offset='1' stop-color='var(--accent2)'/></linearGradient></defs><rect width='32' height='32' rx='10' fill='url(#mg)'/><path d='M8 23V9.5l8 8 8-8V23' fill='none' stroke='#fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>")
+#LOGO_SVG = ("<svg viewBox='0 0 32 32' aria-hidden='true'><defs><linearGradient id='tg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='var(--accent)'/><stop offset='1' stop-color='var(--accent2)'/></linearGradient></defs><rect width='32' height='32' rx='10' fill='color-mix(in srgb,var(--card) 85%,var(--accent))' stroke='var(--accent)' stroke-opacity='.35'/><path d='M5.5 7h21v5.5H18.5V26h-5V12.5h-8z' fill='url(#tg)'/><circle cx='24' cy='24' r='2.3' fill='#a7f3d0'/></svg>")
 #
 #
 ## The panel's small behaviours, in one script: click an address, link or key to
@@ -27140,12 +27149,12 @@ exit 0
 #
 #def brand_html():
 #    return ("<div class='brand'><span class='mark'>%s</span>"
-#            "<span class='name'>master dns</span></div>" % LOGO_SVG)
+#            "<span class='name'>Tlkhoon-Dns</span></div>" % LOGO_SVG)
 #
 #
 #def footer_html():
 #    v = app_version()
-#    return "<footer>master dns%s</footer>" % (" v" + html.escape(v) if v else "")
+#    return "<footer>Tlkhoon-Dns%s</footer>" % (" v" + html.escape(v) if v else "")
 #
 #
 #def font_face(prefix):
@@ -30193,8 +30202,8 @@ exit 0
 #        body, banner = one_server_words(body), one_server_words(banner)
 #    return ("""<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
 #<meta name="viewport" content="width=device-width,initial-scale=1">
-#<link rel="icon" href="data:,">
-#<title>%s</title>%s<style>%s</style></head>
+#<link rel='icon' type='image/svg+xml' href='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop stop-color=%22%2310b981%22/%3E%3Cstop offset=%221%22 stop-color=%22%23059669%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2218%22 fill=%22%230b1714%22/%3E%3Cpath d=%22M12 14h40v10H36v28H26V24H12z%22 fill=%22url(%23g)%22/%3E%3Ccircle cx=%2248%22 cy=%2248%22 r=%224%22 fill=%22%23a7f3d0%22/%3E%3C/svg%3E'>
+#<title>%s · Tlkhoon-Dns</title>%s<style>%s</style></head>
 #<body><div class="shell"><aside class="side">%s<nav>%s<a class='out' href='/%s/logout'>خروج</a></nav></aside>
 #<main class="wrap"><div class="topbar"><h1>%s</h1><div class="tools">%s</div></div>
 #%s%s%s</main></div>%s</body></html>""" % (html.escape(title), THEME_HEAD,
@@ -30212,7 +30221,7 @@ exit 0
 #    return """<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
 #<meta name="viewport" content="width=device-width,initial-scale=1">
 #<link rel="icon" href="data:,">
-#<title>ورود</title>%s<style>%s</style></head><body class="solo">%s<div class="wrap">%s
+#<title>ورود · Tlkhoon-Dns</title>%s<style>%s</style></head><body class="solo">%s<div class="wrap">%s
 #<div class="login">
 #<div class="card"><h2>ورود به مرکز مدیریت</h2>
 #<p class="sub">برای ادامه نام کاربری و رمز عبور را وارد کنید.</p>%s
