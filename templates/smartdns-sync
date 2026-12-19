@@ -3919,8 +3919,8 @@ def sync_loop():
 DARK = """color-scheme:dark;
  --bg:#050507;--card:#0c0d11;--line:#1a1c23;--line2:#272b36;--row:#12141a;
  --track:#0a0b0e;--fg:#ececf1;--head:#dcdce6;--muted:#8a8f9e;--dim:#a0a5b3;
- --faint:#6a6f7d;--accent:#5aa2ff;--accent2:#8ab8ff;--btn:#2563eb;
- --btn-hover:#3b78f0;--on-btn:#ffffff;--danger:#7a2c3a;--warn:#e3b341;
+ --faint:#6a6f7d;--accent:#10b981;--accent2:#34d399;--btn:#059669;
+ --btn-hover:#047857;--on-btn:#ffffff;--danger:#7a2c3a;--warn:#e3b341;
  --bad:#ff6b81;--good-bg:color-mix(in srgb,var(--accent) 14%,var(--card));
  --err-bg:#1f0f13;--warn-bg:#1f1a0c;--warn-line:#5e4d25;
  --c-blue:#3b82f6;--c-pink:#ec4899;--c-green:#22c55e;--c-red:#ef4444;--c-purple:#8b5cf6;--c-orange:#f97316;--sun:inline;--moon:none;
@@ -3929,8 +3929,8 @@ DARK = """color-scheme:dark;
 LIGHT = """color-scheme:light;
  --bg:#f3f5f9;--card:#ffffff;--line:#e7eaf1;--line2:#d4d9e4;--row:#eff1f6;
  --track:#e9ecf3;--fg:#0f1523;--head:#1a2234;--muted:#5a6578;--dim:#4f5b70;
- --faint:#68748a;--accent:#1d5fd6;--accent2:#2563eb;--btn:#1f5fe0;
- --btn-hover:#1a50bf;--on-btn:#ffffff;--danger:#cf222e;--warn:#9a6700;
+ --faint:#68748a;--accent:#047857;--accent2:#059669;--btn:#047857;
+ --btn-hover:#065f46;--on-btn:#ffffff;--danger:#cf222e;--warn:#9a6700;
  --bad:#cf222e;--good-bg:color-mix(in srgb,var(--accent) 12%,var(--card));
  --err-bg:#ffebe9;--warn-bg:#fff8c5;--warn-line:#d4a72c;
  --c-blue:#3b82f6;--c-pink:#ec4899;--c-green:#22c55e;--c-red:#ef4444;--c-purple:#8b5cf6;--c-orange:#f97316;--sun:none;--moon:inline;
@@ -3947,8 +3947,8 @@ ACCENTS = {
                "--accent:#c2410c;--accent2:#ea580c;--btn:#c2410c;--btn-hover:#9a3412"),
     "red": ("--accent:#ff6b6b;--accent2:#ff8e8e;--btn:#dc2626;--btn-hover:#ef4444",
             "--accent:#c62828;--accent2:#dc2626;--btn:#c62828;--btn-hover:#a61e1e"),
-    "green": ("--accent:#4ade80;--accent2:#86efac;--btn:#15803d;--btn-hover:#16a34a",
-              "--accent:#15803d;--accent2:#16a34a;--btn:#15803d;--btn-hover:#166534"),
+    "green": ("--accent:#10b981;--accent2:#34d399;--btn:#059669;--btn-hover:#047857",
+              "--accent:#047857;--accent2:#059669;--btn:#047857;--btn-hover:#065f46"),
 }
 
 
