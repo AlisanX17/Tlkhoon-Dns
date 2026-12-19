@@ -125,6 +125,8 @@ for label, css, src in (("admin", admin.CSS, admin_src),
     loose = re.findall(r"(?:color|background|border)[^;\"'{}\n]*#[0-9a-fA-F]{3,6}\b", rest)
     check("no colour outside the palettes", not loose, str(loose[:3]))
     used = set(re.findall(r"var\(--([\w-]+)\)", src))
+    # --swatch is deliberately scoped to each individual color button.
+    used.discard("swatch")
     check("every name it uses is defined", used <= set(dark),
           str(sorted(used - set(dark))))
     check("the stylesheet starts with the themes", css.startswith(admin.THEME_CSS))
