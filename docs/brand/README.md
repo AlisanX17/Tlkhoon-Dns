@@ -15,4 +15,4 @@ This directory contains standalone visual identity assets. It does not change DN
 - Use motion sparingly and respect `prefers-reduced-motion`.
 
 ## Integration note
-These assets are intentionally not wired into the installer or runtime panel. Apply them only to an independently lawful DNS administration interface after a separate UI review. Keep internal service identifiers and filesystem paths unchanged for compatibility.
+The emerald mark, favicon, theme defaults, and restrained background watermark are integrated into the administrator and customer panels and carried by both standalone installers. The interface keeps internal service identifiers and filesystem paths unchanged for upgrade compatibility.
