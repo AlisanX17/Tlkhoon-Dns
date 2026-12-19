@@ -30220,7 +30220,7 @@ exit 0
 #    # which after a bookmark to a page that has moved is not the panel.
 #    return """<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
 #<meta name="viewport" content="width=device-width,initial-scale=1">
-#<link rel="icon" href="data:,">
+#<link rel='icon' type='image/svg+xml' href='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop stop-color=%22%2310b981%22/%3E%3Cstop offset=%221%22 stop-color=%22%23059669%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2218%22 fill=%22%230b1714%22/%3E%3Cpath d=%22M12 14h40v10H36v28H26V24H12z%22 fill=%22url(%23g)%22/%3E%3Ccircle cx=%2248%22 cy=%2248%22 r=%224%22 fill=%22%23a7f3d0%22/%3E%3C/svg%3E'>
 #<title>ورود · Tlkhoon-Dns</title>%s<style>%s</style></head><body class="solo">%s<div class="wrap">%s
 #<div class="login">
 #<div class="card"><h2>ورود به مرکز مدیریت</h2>
