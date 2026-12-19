@@ -1,6 +1,6 @@
 <div align="center" dir="rtl">
 
-<img src="docs/banner.svg" alt="مستر دی‌ان‌اس" width="100%">
+<img src="docs/banner.svg" alt="Tlkhoon-Dns" width="100%">
 
 **اسمارت DNS برای ایران؛ در یک بعدازظهر راه می‌افتد و قابل‌فروش است.**
 یک اسکریپت، دو سرور، یک پنل مدیریت.
