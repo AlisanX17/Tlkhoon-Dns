@@ -4541,7 +4541,7 @@ FX_CSS = LATIN_FACE + """
 /* TLKHOON — botanical interface, lean rendering profile */
 :root{font-family:Estedad,Tahoma,Vazirmatn,system-ui,sans-serif;font-synthesis:none;text-rendering:optimizeLegibility}
 html{scroll-behavior:smooth}
-body{font-family:Estedad,Tahoma,Vazirmatn,system-ui,sans-serif;font-weight:560;line-height:1.8;
+body{display:block;padding:0;min-height:100vh;font-family:Estedad,Tahoma,Vazirmatn,system-ui,sans-serif;font-weight:560;line-height:1.8;
  background:radial-gradient(ellipse at 88% 0%,color-mix(in srgb,var(--accent) 11%,transparent),transparent 36%),
  radial-gradient(ellipse at 4% 92%,color-mix(in srgb,var(--accent2) 7%,transparent),transparent 30%),var(--bg);
  color:var(--fg);min-height:100vh}
