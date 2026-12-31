@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Regression test for admin globals/helpers in the source and generated installer."""
+import importlib.machinery
 import importlib.util
 import os
 import re
@@ -14,7 +15,9 @@ def check(label, condition):
         fails.append(label)
 
 def load_namespace(path, name):
-    spec = importlib.util.spec_from_file_location(name, path)
+    # the template has no .py suffix, so the loader has to be named
+    loader = importlib.machinery.SourceFileLoader(name, path)
+    spec = importlib.util.spec_from_loader(name, loader)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return vars(module)

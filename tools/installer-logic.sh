@@ -2548,7 +2548,6 @@ EOF
         step "Admin web panel"
         # Build and validate the admin panel before replacing the live file.
         # A malformed embedded payload must never take down a working panel.
-        local admin_tmp
         admin_tmp="$(mktemp)"
         payload ADMIN > "$admin_tmp"
         if ! python3 -m py_compile "$admin_tmp" \
